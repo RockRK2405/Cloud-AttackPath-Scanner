@@ -28,11 +28,29 @@ jobs:
           persist-credentials: false
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
+      - name: Is PathBreaker on the base branch yet?
+        id: base
+        run: |
+          if [ -f base/Makefile ] && [ -f base/src/pathbreaker/cli.py ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            # Only before PathBreaker's first merge. The checker must come from the base branch,
+            # never from the PR, so there is nothing trustworthy to run: skip, and say so.
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            mkdir -p pr-check
+            printf '%s\n\n%s\n' '<!-- pathbreaker-pr-check -->' \
+              '**PathBreaker:** not run. The base branch does not contain PathBreaker yet, and the checker is only ever taken from the base branch. It will run on PRs after this one is merged.' \
+              > pr-check/pr-comment.md
+            echo "::notice::PathBreaker is not on the base branch yet; attack-path check skipped"
+          fi
       - uses: astral-sh/setup-uv@v6
+        if: steps.base.outputs.ready == 'true'
       - name: Install PathBreaker from the base branch (PR code cannot change the checker)
+        if: steps.base.outputs.ready == 'true'
         working-directory: base
         run: make setup && make tools
       - name: Plan base and head, diff
+        if: steps.base.outputs.ready == 'true'
         id: diff
         working-directory: base
         run: |
@@ -47,7 +65,7 @@ jobs:
           path: pr-check/
           retention-days: 14
       - name: Fail on new high-risk paths only
-        if: steps.diff.outputs.exit != '0'
+        if: steps.base.outputs.ready == 'true' && steps.diff.outputs.exit != '0'
         run: |
           cat pr-check/pr-comment.md
           exit 1

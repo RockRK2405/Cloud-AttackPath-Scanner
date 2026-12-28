@@ -25,5 +25,5 @@ jobs:
         run: make check
       - name: Offline demo
         run: make demo
-      - name: Simulated lab (moto): deploy, scan, destroy, verify empty
+      - name: "Simulated lab (moto): deploy, scan, destroy, verify empty"
         run: make sim
