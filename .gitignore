@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Local tool downloads (terraform binary + provider mirror)
+.tools/
+
+# Terraform: never commit state, plan binaries, provider caches or variable files
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.plan.bin
+crash.log
+*.auto.tfvars
+terraform.tfvars
+
+# Scan output from real accounts (synthetic outputs go in results/ or docs/sample/)
+out/
+scan-output/
+*.real.json
+
+# Credentials
+.env
+.env.*
+*.pem
+credentials
+.aws/
