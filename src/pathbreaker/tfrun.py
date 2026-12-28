@@ -21,6 +21,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 SIM_ACCOUNT_ID = "123456789012"  # moto's default account; synthetic
 AWS_PROVIDER_VERSION = "6.75.0"
@@ -59,6 +60,14 @@ def _env() -> dict[str, str]:
     return env
 
 
+def require_local_endpoint(endpoint: str | None) -> str:
+    """Sim mode may only talk to a simulator on this machine: never to real AWS."""
+    host = urlparse(endpoint or "").hostname
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        raise ValueError(f"sim endpoint must be a loopback address, got {endpoint!r}")
+    return str(endpoint)
+
+
 def provider_block(mode: str, endpoint: str | None = None, region: str = "us-east-1") -> str:
     lines = [
         "# Injected by pathbreaker.tfrun. Do not commit.",
@@ -85,8 +94,7 @@ def provider_block(mode: str, endpoint: str | None = None, region: str = "us-eas
         "  }",
     ]
     if mode == "sim":
-        if not endpoint:
-            raise ValueError("sim mode needs an endpoint")
+        require_local_endpoint(endpoint)
         lines.append("  s3_use_path_style = true")
         lines.append("  endpoints {")
         lines += [f'    {s} = "{endpoint}"' for s in SERVICES]
@@ -163,8 +171,44 @@ def sim_apply(src: Path, endpoint: str, workdir: Path) -> dict[str, Any]:
     wd = prepare_workdir(src, "sim", endpoint=endpoint, workdir=workdir)
     init(wd)
     run(["apply", "-auto-approve", "-input=false", "-no-color", "-lock=false"], wd)
+    if _sim_bucket_tags(wd, endpoint):
+        run(["apply", "-refresh-only", "-auto-approve", "-input=false", "-no-color", "-lock=false"], wd)
     return dict(json.loads(run(["show", "-json"], wd).stdout))
 
 
+def _sim_bucket_tags(wd: Path, endpoint: str) -> int:
+    """Work around a simulator gap (DECISIONS D-014).
+
+    AWS provider 6.x sends bucket tags inside CreateBucket; moto 5.2.7 ignores them, so the
+    buckets come up untagged. Re-apply each bucket's tags, taken from Terraform's own planned
+    values, with PutBucketTagging. Simulator only: the endpoint must be loopback.
+    """
+    import boto3
+
+    require_local_endpoint(endpoint)
+    run(["plan", "-input=false", "-no-color", "-lock=false", "-out=pb-tags.plan.bin"], wd)
+    doc = json.loads(run(["show", "-json", "pb-tags.plan.bin"], wd).stdout)
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=endpoint,
+        region_name="us-east-1",
+        aws_access_key_id="placeholder",
+        aws_secret_access_key="placeholder",  # noqa: S106 - simulator only, not a credential
+    )
+    n = 0
+    for r in (doc.get("planned_values", {}).get("root_module", {}) or {}).get("resources", []):
+        tags = r.get("values", {}).get("tags_all") or {}
+        if r.get("type") == "aws_s3_bucket" and tags:
+            s3.put_bucket_tagging(
+                Bucket=r["values"]["bucket"],
+                Tagging={"TagSet": [{"Key": k, "Value": v} for k, v in sorted(tags.items())]},
+            )
+            n += 1
+    return n
+
+
 def sim_destroy(workdir: Path) -> None:
+    provider = (workdir / "_pathbreaker_provider.tf").read_text()
+    if "endpoints {" not in provider:
+        raise ValueError("refusing to destroy: work dir is not a simulator work dir")
     run(["destroy", "-auto-approve", "-input=false", "-no-color", "-lock=false"], workdir)
