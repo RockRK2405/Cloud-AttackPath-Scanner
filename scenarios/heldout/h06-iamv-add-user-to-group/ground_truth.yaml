@@ -1,5 +1,5 @@
 id: h06
-title: IAM Vulnerable privesc13: iam:AddUserToGroup into a group that can grant itself admin
+title: "IAM Vulnerable privesc13: iam:AddUserToGroup into a group that can grant itself admin"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc13-AddUserToGroup.tf + privesc8-AttachGroupPolicy.tf"

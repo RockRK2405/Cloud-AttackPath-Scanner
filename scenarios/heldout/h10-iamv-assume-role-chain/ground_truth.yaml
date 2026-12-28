@@ -1,5 +1,5 @@
 id: h10
-title: IAM Vulnerable privesc-AssumeRole: three-role assumption chain
+title: "IAM Vulnerable privesc-AssumeRole: three-role assumption chain"
 path_type: assume_chain
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc-AssumeRole.tf"

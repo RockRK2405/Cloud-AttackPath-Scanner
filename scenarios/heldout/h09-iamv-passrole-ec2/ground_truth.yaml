@@ -1,5 +1,5 @@
 id: h09
-title: IAM Vulnerable privesc3: PassRole + RunInstances with an existing instance profile
+title: "IAM Vulnerable privesc3: PassRole + RunInstances with an existing instance profile"
 path_type: passrole_compute
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc3-CreateEC2WithExistingIP.tf"

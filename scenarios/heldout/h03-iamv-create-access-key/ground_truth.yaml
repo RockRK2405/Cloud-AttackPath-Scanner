@@ -1,5 +1,5 @@
 id: h03
-title: IAM Vulnerable privesc4: iam:CreateAccessKey on another, more privileged user
+title: "IAM Vulnerable privesc4: iam:CreateAccessKey on another, more privileged user"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc4-CreateAccessKey.tf + sre.tf"

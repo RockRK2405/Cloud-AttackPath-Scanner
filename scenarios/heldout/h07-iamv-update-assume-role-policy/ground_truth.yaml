@@ -1,5 +1,5 @@
 id: h07
-title: IAM Vulnerable privesc14: rewrite a privileged role's trust policy, then assume it
+title: "IAM Vulnerable privesc14: rewrite a privileged role's trust policy, then assume it"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc14-UpdatingAssumeRolePolicy.tf"

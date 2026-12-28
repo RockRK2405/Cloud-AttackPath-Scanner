@@ -1,5 +1,5 @@
 id: safe03
-title: escalation permissions neutralised by an explicit deny and by a permissions boundary
+title: "escalation permissions neutralised by an explicit deny and by a permissions boundary"
 path_type: passrole_compute
 safe: true
 source: original

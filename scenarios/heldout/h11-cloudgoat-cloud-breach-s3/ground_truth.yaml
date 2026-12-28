@@ -1,5 +1,5 @@
 id: h11
-title: CloudGoat cloud_breach_s3: exposed proxy instance -> S3FullAccess role -> cardholder bucket
+title: "CloudGoat cloud_breach_s3: exposed proxy instance -> S3FullAccess role -> cardholder bucket"
 path_type: internet_instance_role_data
 safe: false
 source: "adapted from RhinoSecurityLabs/cloudgoat (BSD-3-Clause) scenarios/aws/cloud_breach_s3"

@@ -1,5 +1,5 @@
 id: h05
-title: IAM Vulnerable privesc8: iam:AttachGroupPolicy on own group
+title: "IAM Vulnerable privesc8: iam:AttachGroupPolicy on own group"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc8-AttachGroupPolicy.tf"

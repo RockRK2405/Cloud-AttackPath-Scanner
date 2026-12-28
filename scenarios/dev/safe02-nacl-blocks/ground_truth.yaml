@@ -1,5 +1,5 @@
 id: safe02
-title: open SG, public IP and IGW route, but the NACL denies inbound from the internet
+title: "open SG, public IP and IGW route, but the NACL denies inbound from the internet"
 path_type: internet_instance_role_data
 safe: true
 source: original

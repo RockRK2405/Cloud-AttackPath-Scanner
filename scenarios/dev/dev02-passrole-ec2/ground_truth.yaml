@@ -1,5 +1,5 @@
 id: dev02
-title: iam:PassRole + ec2:RunInstances -> admin role
+title: "iam:PassRole + ec2:RunInstances -> admin role"
 path_type: passrole_compute
 safe: false
 source: original

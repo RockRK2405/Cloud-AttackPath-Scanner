@@ -1,5 +1,5 @@
 id: safe04
-title: sts:AssumeRole on * but no trust policy admits the user
+title: "sts:AssumeRole on * but no trust policy admits the user"
 path_type: assume_chain
 safe: true
 source: original

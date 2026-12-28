@@ -1,5 +1,5 @@
 id: h08
-title: IAM Vulnerable privesc15: PassRole to a new Lambda, then invoke
+title: "IAM Vulnerable privesc15: PassRole to a new Lambda, then invoke"
 path_type: passrole_compute
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc15-PassExistingRoleToNewLambdaThenInvoke.tf"

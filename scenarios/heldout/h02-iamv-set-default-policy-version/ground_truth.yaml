@@ -1,5 +1,5 @@
 id: h02
-title: IAM Vulnerable privesc2: iam:SetDefaultPolicyVersion (depends on older policy versions, so at best 'possible')
+title: "IAM Vulnerable privesc2: iam:SetDefaultPolicyVersion (depends on older policy versions, so at best 'possible')"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc2-SetExistingDefaultPolicyVersion.tf"

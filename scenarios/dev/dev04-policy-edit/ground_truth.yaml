@@ -1,5 +1,5 @@
 id: dev04
-title: IAM policy-edit permission -> admin (inline on self, new version of own managed policy)
+title: "IAM policy-edit permission -> admin (inline on self, new version of own managed policy)"
 path_type: policy_edit
 safe: false
 source: original

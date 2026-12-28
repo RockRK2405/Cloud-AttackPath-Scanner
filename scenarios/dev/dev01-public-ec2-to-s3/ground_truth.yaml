@@ -1,5 +1,5 @@
 id: dev01
-title: internet-exposed instance -> instance role -> restricted S3 data
+title: "internet-exposed instance -> instance role -> restricted S3 data"
 path_type: internet_instance_role_data
 safe: false
 source: original

@@ -1,5 +1,5 @@
 id: safe01
-title: open security group, but no route to the internet gateway
+title: "open security group, but no route to the internet gateway"
 path_type: internet_instance_role_data
 safe: true
 source: original

@@ -1,5 +1,5 @@
 id: h01
-title: IAM Vulnerable privesc1: iam:CreatePolicyVersion
+title: "IAM Vulnerable privesc1: iam:CreatePolicyVersion"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc1-CreateNewPolicyVersion.tf"

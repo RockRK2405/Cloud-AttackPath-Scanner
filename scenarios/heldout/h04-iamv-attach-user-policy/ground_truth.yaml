@@ -1,5 +1,5 @@
 id: h04
-title: IAM Vulnerable privesc7: iam:AttachUserPolicy
+title: "IAM Vulnerable privesc7: iam:AttachUserPolicy"
 path_type: policy_edit
 safe: false
 source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc7-AttachUserPolicy.tf"

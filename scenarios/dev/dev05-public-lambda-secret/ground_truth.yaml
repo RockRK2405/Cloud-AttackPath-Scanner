@@ -1,5 +1,5 @@
 id: dev05
-title: public Lambda URL -> over-privileged role -> secret
+title: "public Lambda URL -> over-privileged role -> secret"
 path_type: lambda_secret
 safe: false
 source: original
