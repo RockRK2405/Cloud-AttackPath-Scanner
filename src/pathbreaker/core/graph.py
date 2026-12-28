@@ -7,6 +7,7 @@ evidence and the fix keys that would (each on its own) remove it. Rules are list
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -141,6 +142,12 @@ def _node_user(u: IamUser | PrincipalView) -> str:
     return f"user:{u.name}"
 
 
+def secret_arn_pattern(arn: str) -> str:
+    """Secret ARNs end in ``-`` plus 6 random characters chosen by AWS; a fix must match the real
+    ARN, not the one predicted from a plan, so use AWS's documented ``-??????`` pattern."""
+    return re.sub(r"-[A-Za-z0-9]{6}$", "-??????", arn)
+
+
 class _Builder:
     def __init__(self, inv: Inventory) -> None:
         self.inv = inv
@@ -191,7 +198,13 @@ class _Builder:
             f"Explicitly deny {', '.join(actions)} on {resource} for {pv.kind} {pv.name}",
             pv.node_id,
             template="iam_explicit_deny",
-            params={"principal_kind": pv.kind, "principal_name": pv.name, "actions": actions, "resource": resource},
+            params={
+                "principal_kind": pv.kind,
+                "principal_name": pv.name,
+                "principal_tf": self.principal_tf(pv),
+                "actions": actions,
+                "resource": resource,
+            },
             guidance=f"{why} Prefer removing the permission from the granting policy; the explicit "
             "deny is a safe, additive stop-gap that is easy to verify.",
         )
@@ -208,7 +221,8 @@ class _Builder:
         views = self.engine.views()
         self.view_by_node = {v.node_id: v for v in views}
         for v in views:
-            self.node(v.node_id, v.kind, v.name, arn=v.arn)
+            src = inv.user(v.name) if v.kind == "user" else inv.role(v.name)
+            self.node(v.node_id, v.kind, v.name, arn=v.arn, tf_address=src.tf_address if src else None)
         self.admin = {v.node_id: admin_equivalent(self.engine, v) for v in views}
         self._data_nodes()
         self._network()
@@ -230,7 +244,7 @@ class _Builder:
     def _data_nodes(self) -> None:
         for b in self.inv.buckets:
             nid = f"s3:{b.name}"
-            self.node(nid, "s3", b.name, sensitivity=b.sensitivity.value, arn=b.arn)
+            self.node(nid, "s3", b.name, sensitivity=b.sensitivity.value, arn=b.arn, tf_address=b.tf_address)
             if b.sensitivity in SENSITIVE:
                 d = f"data:{nid}"
                 self.node(d, "data", f"{b.sensitivity.value} data in {b.name}", sensitivity=b.sensitivity.value)
@@ -244,7 +258,7 @@ class _Builder:
                 )
         for s in self.inv.secrets:
             nid = f"secret:{s.name}"
-            self.node(nid, "secret", s.name, sensitivity=s.sensitivity.value, arn=s.arn)
+            self.node(nid, "secret", s.name, sensitivity=s.sensitivity.value, arn=s.arn, tf_address=s.tf_address)
             if s.sensitivity in SENSITIVE:
                 d = f"data:{nid}"
                 self.node(d, "data", f"{s.sensitivity.value} secret value of {s.name}", sensitivity=s.sensitivity.value)
@@ -261,14 +275,14 @@ class _Builder:
     def _network(self) -> None:
         inv = self.inv
         for sg in inv.security_groups:
-            self.node(f"sg:{sg.name}", "sg", sg.name, id=sg.id)
+            self.node(f"sg:{sg.name}", "sg", sg.name, resource_id=sg.id, tf_address=sg.tf_address)
         for sn in inv.subnets:
-            self.node(f"subnet:{sn.name or sn.id}", "subnet", sn.name or sn.id, id=sn.id)
+            self.node(f"subnet:{sn.name or sn.id}", "subnet", sn.name or sn.id, resource_id=sn.id)
         for inst in inv.instances:
             if inst.state in ("terminated", "shutting-down"):
                 continue
             nid = f"ec2:{inst.name}"
-            self.node(nid, "ec2", inst.name, id=inst.id)
+            self.node(nid, "ec2", inst.name, resource_id=inst.id, tf_address=inst.tf_address)
             for gid in inst.security_group_ids:
                 grp_sg = inv.security_group(gid)
                 if grp_sg:
@@ -404,7 +418,7 @@ class _Builder:
     def _lambdas(self) -> None:
         for fn in self.inv.lambdas:
             nid = f"lambda:{fn.name}"
-            self.node(nid, "lambda", fn.name, arn=fn.arn)
+            self.node(nid, "lambda", fn.name, arn=fn.arn, tf_address=fn.tf_address)
             pub, ev, fixes = self.lambda_public(fn)
             self.edge("internet", nid, "can_reach", "NET-002", pub, ev, fixes)
             self._lambda_public[fn.name] = pub
@@ -730,7 +744,11 @@ class _Builder:
                 "DATA-004",
                 t,
                 ev,
-                [self.deny_fix(pv, ["secretsmanager:GetSecretValue"], s.arn, "Stops reading the secret.")],
+                [
+                    self.deny_fix(
+                        pv, ["secretsmanager:GetSecretValue"], secret_arn_pattern(s.arn), "Stops reading the secret."
+                    )
+                ],
             )
 
     def _can_modify(

@@ -348,3 +348,13 @@ def test_every_edge_carries_evidence_rule_and_confidence() -> None:
 def test_zz_every_rule_has_tests() -> None:
     # Runs last (alphabetical within module): every rule id must have been exercised above.
     assert set(RULES) <= TESTED, sorted(set(RULES) - TESTED)
+
+
+def test_secret_deny_fix_matches_any_real_suffix() -> None:
+    from pathbreaker.core.graph import secret_arn_pattern
+    from pathbreaker.core.policy import wildcard_match
+
+    pat = secret_arn_pattern(f"arn:aws:secretsmanager:us-east-1:{ACCT}:secret:db-PbPlan")
+    assert pat.endswith(":secret:db-??????")
+    assert wildcard_match(pat, f"arn:aws:secretsmanager:us-east-1:{ACCT}:secret:db-Xy12Ab")
+    assert not wildcard_match(pat, f"arn:aws:secretsmanager:us-east-1:{ACCT}:secret:db-prod-Xy12Ab")

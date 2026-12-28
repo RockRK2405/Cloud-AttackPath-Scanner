@@ -24,7 +24,7 @@ class Analysis:
 
     def to_dict(self) -> dict[str, Any]:
         g = self.graph.graph
-        nodes = [{"id": n, **{k: v for k, v in d.items()}} for n, d in g.nodes(data=True)]
+        nodes = [{**d, "id": n} for n, d in g.nodes(data=True)]
         context = [{"src": a, "dst": b, "kind": "context"} for a, b, d in g.edges(data=True) if d.get("edge") is None]
         used_fix_keys = {k for p in self.paths for k in p.fix_keys()}
         return {
