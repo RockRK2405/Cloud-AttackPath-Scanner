@@ -1,0 +1,10 @@
+id: dev02
+title: iam:PassRole + ec2:RunInstances -> admin role
+path_type: passrole_compute
+safe: false
+source: original
+expected_paths:
+  - nodes: [user:dev02-ci-user, role:dev02-admin-role, admin]
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:dev02-ci-user}
+  - {category: IAM_ADMIN_EQUIVALENT, resource: role:dev02-admin-role}

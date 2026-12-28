@@ -1,0 +1,9 @@
+id: safe06
+title: Lambda URL with AWS_IAM auth; exposed instance that only reaches non-sensitive data
+path_type: lambda_secret
+safe: true
+source: original
+expected_paths: []
+expected_misconfigurations:
+  - {category: SG_OPEN_TO_INTERNET, resource: sg:safe06-web-sg}
+  - {category: INSTANCE_PUBLIC_IP, resource: ec2:safe06-web}

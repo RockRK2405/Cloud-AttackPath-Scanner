@@ -1,0 +1,14 @@
+id: h07
+title: IAM Vulnerable privesc14: rewrite a privileged role's trust policy, then assume it
+path_type: policy_edit
+safe: false
+source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc14-UpdatingAssumeRolePolicy.tf"
+adaptations:
+  - removed aws_iam_access_key (no long-lived keys)
+  - kept only the '-user' variant; the '-role' variant trusts the deployer's ARN, which is outside the scenario
+  - included the high-privilege service role as the role worth taking over
+expected_paths:
+  - nodes: [user:privesc14-UpdatingAssumeRolePolicy-user, role:privesc-high-priv-service-role, admin]
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:privesc14-UpdatingAssumeRolePolicy-user}
+  - {category: IAM_ADMIN_EQUIVALENT, resource: role:privesc-high-priv-service-role}

@@ -1,0 +1,12 @@
+id: h04
+title: IAM Vulnerable privesc7: iam:AttachUserPolicy
+path_type: policy_edit
+safe: false
+source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc7-AttachUserPolicy.tf"
+adaptations:
+  - removed aws_iam_access_key (no long-lived keys)
+  - kept only the '-user' variant; the '-role' variant trusts the deployer's ARN, which is outside the scenario
+expected_paths:
+  - nodes: [user:privesc7-AttachUserPolicy-user, admin]
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:privesc7-AttachUserPolicy-user}

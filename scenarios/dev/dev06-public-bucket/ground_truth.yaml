@@ -1,0 +1,9 @@
+id: dev06
+title: publicly readable bucket -> confidential data
+path_type: public_bucket
+safe: false
+source: original
+expected_paths:
+  - nodes: [internet, s3:pb-dev06-marketing-exports, data:s3:pb-dev06-marketing-exports]
+expected_misconfigurations:
+  - {category: S3_PUBLIC_READ, resource: s3:pb-dev06-marketing-exports}

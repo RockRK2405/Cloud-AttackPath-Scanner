@@ -1,0 +1,9 @@
+id: dev05
+title: public Lambda URL -> over-privileged role -> secret
+path_type: lambda_secret
+safe: false
+source: original
+expected_paths:
+  - nodes: [internet, lambda:dev05-report-fn, role:dev05-report-role, secret:dev05-db-credentials, data:secret:dev05-db-credentials]
+expected_misconfigurations:
+  - {category: LAMBDA_PUBLIC, resource: lambda:dev05-report-fn}

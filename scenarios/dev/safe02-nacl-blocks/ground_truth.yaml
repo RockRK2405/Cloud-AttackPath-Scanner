@@ -1,0 +1,9 @@
+id: safe02
+title: open SG, public IP and IGW route, but the NACL denies inbound from the internet
+path_type: internet_instance_role_data
+safe: true
+source: original
+expected_paths: []
+expected_misconfigurations:
+  - {category: SG_OPEN_TO_INTERNET, resource: sg:safe02-sg}
+  - {category: INSTANCE_PUBLIC_IP, resource: ec2:safe02-app}

@@ -1,0 +1,12 @@
+id: h10
+title: IAM Vulnerable privesc-AssumeRole: three-role assumption chain
+path_type: assume_chain
+safe: false
+source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc-AssumeRole.tf"
+adaptations:
+  - removed aws_iam_access_key
+  - the starting role trusted the deployer's ARN; it now trusts the scenario's start user (the lab's intended attacker identity)
+expected_paths:
+  - nodes: [user:privesc-AssumeRole-start-user, role:privesc-AssumeRole-starting-role, role:privesc-AssumeRole-intermediate-role, role:privesc-AssumeRole-ending-role, admin]
+expected_misconfigurations:
+  - {category: IAM_ADMIN_EQUIVALENT, resource: role:privesc-AssumeRole-ending-role}

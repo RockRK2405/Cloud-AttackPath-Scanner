@@ -1,0 +1,10 @@
+id: dev01
+title: internet-exposed instance -> instance role -> restricted S3 data
+path_type: internet_instance_role_data
+safe: false
+source: original
+expected_paths:
+  - nodes: [internet, ec2:dev01-web, role:dev01-web-role, s3:pb-dev01-customer-data, data:s3:pb-dev01-customer-data]
+expected_misconfigurations:
+  - {category: SG_OPEN_TO_INTERNET, resource: sg:dev01-web-sg}
+  - {category: INSTANCE_PUBLIC_IP, resource: ec2:dev01-web}
