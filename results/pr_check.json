@@ -1,0 +1,41 @@
+{
+ "accuracy": 1.0,
+ "cases": [
+  {
+   "correct": true,
+   "expected": "fail",
+   "got": "fail",
+   "head": "unsafe-public-app",
+   "new_paths_exact": true
+  },
+  {
+   "correct": true,
+   "expected": "pass",
+   "got": "pass",
+   "head": "fixed-public-app",
+   "new_paths_exact": true
+  },
+  {
+   "correct": true,
+   "expected": "pass",
+   "got": "pass",
+   "head": "benign-new-bucket",
+   "new_paths_exact": true
+  },
+  {
+   "correct": true,
+   "expected": "fail",
+   "got": "fail",
+   "head": "unsafe-deployer-passrole",
+   "new_paths_exact": true
+  },
+  {
+   "correct": true,
+   "expected": "pass",
+   "got": "pass",
+   "head": "medium-deployer-reports",
+   "new_paths_exact": true
+  }
+ ],
+ "n": 5
+}

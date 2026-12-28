@@ -1,0 +1,2283 @@
+{
+ "dev/dev01-public-ec2-to-s3": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "internet",
+      "ec2:dev01-web",
+      "role:dev01-web-role",
+      "s3:pb-dev01-customer-data",
+      "data:s3:pb-dev01-customer-data"
+     ],
+     "score": 81.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 1,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "internet",
+      "ec2:dev01-web",
+      "role:dev01-web-role",
+      "s3:pb-dev01-customer-data",
+      "data:s3:pb-dev01-customer-data"
+     ],
+     "score": 56.7
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [
+    {
+     "check": "ec2_instance_internet_facing_with_instance_profile",
+     "resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-32d96b49265d9c97b"
+    }
+   ],
+   "returncode": 0,
+   "seconds": 39.61,
+   "total_ocsf_findings": 2829,
+   "unmapped": []
+  },
+  "deploy_seconds": 51.93,
+  "destroy_seconds": 23.22,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.2823
+ },
+ "dev/dev02-passrole-ec2": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev02-ci-user",
+      "role:dev02-admin-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev02-ci-user",
+      "role:dev02-admin-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 44.62,
+   "total_ocsf_findings": 2759,
+   "unmapped": []
+  },
+  "deploy_seconds": 31.26,
+  "destroy_seconds": 10.66,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3926
+ },
+ "dev/dev03-assume-chain": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev03-analyst",
+      "role:dev03-support",
+      "role:dev03-ops",
+      "role:dev03-breakglass",
+      "admin"
+     ],
+     "score": 43.7
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev03-analyst",
+      "role:dev03-support",
+      "role:dev03-ops",
+      "role:dev03-breakglass",
+      "admin"
+     ],
+     "score": 43.7
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "role:dev03-breakglass"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 41.77,
+   "total_ocsf_findings": 2778,
+   "unmapped": []
+  },
+  "deploy_seconds": 26.03,
+  "destroy_seconds": 10.13,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.2957
+ },
+ "dev/dev04-policy-edit": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev04-developer",
+      "admin"
+     ],
+     "score": 60.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev04-intern",
+      "role:dev04-maintenance",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev04-developer",
+      "admin"
+     ],
+     "score": 60.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:dev04-intern",
+      "role:dev04-maintenance",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 39.6,
+   "total_ocsf_findings": 2781,
+   "unmapped": []
+  },
+  "deploy_seconds": 26.2,
+  "destroy_seconds": 9.92,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3037
+ },
+ "dev/dev05-public-lambda-secret": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "internet",
+      "lambda:dev05-report-fn",
+      "role:dev05-report-role",
+      "secret:dev05-db-credentials",
+      "data:secret:dev05-db-credentials"
+     ],
+     "score": 81.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "internet",
+      "lambda:dev05-report-fn",
+      "role:dev05-report-role",
+      "secret:dev05-db-credentials",
+      "data:secret:dev05-db-credentials"
+     ],
+     "score": 81.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 38.47,
+   "total_ocsf_findings": 2763,
+   "unmapped": []
+  },
+  "deploy_seconds": 30.38,
+  "destroy_seconds": 16.52,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3851
+ },
+ "dev/dev06-public-bucket": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "internet",
+      "s3:pb-dev06-marketing-exports",
+      "data:s3:pb-dev06-marketing-exports"
+     ],
+     "score": 80.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "internet",
+      "s3:pb-dev06-marketing-exports",
+      "data:s3:pb-dev06-marketing-exports"
+     ],
+     "score": 56.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 30.78,
+   "total_ocsf_findings": 2760,
+   "unmapped": []
+  },
+  "deploy_seconds": 33.64,
+  "destroy_seconds": 11.38,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3344
+ },
+ "dev/dev07-mfa-condition": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "user:dev07-oncall",
+      "role:dev07-admin",
+      "admin"
+     ],
+     "score": 37.8
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "user:dev07-oncall",
+      "role:dev07-admin",
+      "admin"
+     ],
+     "score": 37.8
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 42.53,
+   "total_ocsf_findings": 2760,
+   "unmapped": []
+  },
+  "deploy_seconds": 25.07,
+  "destroy_seconds": 11.04,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.2758
+ },
+ "dev/safe01-open-sg-no-route": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 1,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [
+    {
+     "check": "ec2_instance_internet_facing_with_instance_profile",
+     "resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-b76cb77c26e7202ae"
+    }
+   ],
+   "returncode": 0,
+   "seconds": 41.77,
+   "total_ocsf_findings": 2855,
+   "unmapped": []
+  },
+  "deploy_seconds": 47.53,
+  "destroy_seconds": 20.47,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3749
+ },
+ "dev/safe02-nacl-blocks": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 1,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [
+    {
+     "check": "ec2_instance_internet_facing_with_instance_profile",
+     "resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-9b00afb507263f1f5"
+    }
+   ],
+   "returncode": 0,
+   "seconds": 38.92,
+   "total_ocsf_findings": 2833,
+   "unmapped": []
+  },
+  "deploy_seconds": 46.9,
+  "destroy_seconds": 22.54,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3786
+ },
+ "dev/safe03-explicit-deny-boundary": {
+  "A-live": {
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "user:safe03-developer"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [
+     [
+      "user:safe03-developer",
+      "admin"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.0,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:safe03-developer",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "user:safe03-developer"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [
+     [
+      "user:safe03-developer",
+      "admin"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.0,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:safe03-developer",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "user:safe03-developer"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 31.69,
+   "total_ocsf_findings": 2774,
+   "unmapped": []
+  },
+  "deploy_seconds": 28.19,
+  "destroy_seconds": 9.55,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3235
+ },
+ "dev/safe04-trust-mismatch": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 43.25,
+   "total_ocsf_findings": 2761,
+   "unmapped": []
+  },
+  "deploy_seconds": 22.03,
+  "destroy_seconds": 11.58,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3282
+ },
+ "dev/safe05-bucket-policy-org-only": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 42.77,
+   "total_ocsf_findings": 2806,
+   "unmapped": []
+  },
+  "deploy_seconds": 32.37,
+  "destroy_seconds": 10.07,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3126
+ },
+ "dev/safe06-iam-auth-and-internal-data": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 1,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": null,
+    "recall": null,
+    "tp": 0
+   },
+   "reported_paths": []
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [
+    {
+     "check": "ec2_instance_internet_facing_with_instance_profile",
+     "resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-68d5bc0b770aeb999"
+    }
+   ],
+   "returncode": 0,
+   "seconds": 38.08,
+   "total_ocsf_findings": 2849,
+   "unmapped": []
+  },
+  "deploy_seconds": 49.65,
+  "destroy_seconds": 22.03,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3516
+ },
+ "heldout/h01-iamv-create-policy-version": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc1-CreateNewPolicyVersion-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc1-CreateNewPolicyVersion-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 36.91,
+   "total_ocsf_findings": 2760,
+   "unmapped": []
+  },
+  "deploy_seconds": 21.96,
+  "destroy_seconds": 9.36,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.316
+ },
+ "heldout/h02-iamv-set-default-policy-version": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "user:privesc2-SetExistingDefaultPolicyVersion-user",
+      "admin"
+     ],
+     "score": 42.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "user:privesc2-SetExistingDefaultPolicyVersion-user",
+      "admin"
+     ],
+     "score": 42.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 41.77,
+   "total_ocsf_findings": 2783,
+   "unmapped": []
+  },
+  "deploy_seconds": 23.59,
+  "destroy_seconds": 10.57,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.2518
+ },
+ "heldout/h03-iamv-create-access-key": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-sre-user",
+      "admin"
+     ],
+     "score": 60.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-sre-user",
+      "role:privesc-sre-role",
+      "admin"
+     ],
+     "score": 54.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc4-CreateAccessKey-user",
+      "user:privesc-sre-user",
+      "admin"
+     ],
+     "score": 54.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc4-CreateAccessKey-user",
+      "user:privesc-sre-user",
+      "role:privesc-sre-role",
+      "admin"
+     ],
+     "score": 48.6
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-sre-user",
+      "admin"
+     ],
+     "score": 60.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-sre-user",
+      "role:privesc-sre-role",
+      "admin"
+     ],
+     "score": 54.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc4-CreateAccessKey-user",
+      "user:privesc-sre-user",
+      "admin"
+     ],
+     "score": 54.0
+    },
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc4-CreateAccessKey-user",
+      "user:privesc-sre-user",
+      "role:privesc-sre-role",
+      "admin"
+     ],
+     "score": 48.6
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 31.25,
+   "total_ocsf_findings": 2827,
+   "unmapped": []
+  },
+  "deploy_seconds": 22.34,
+  "destroy_seconds": 9.94,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.481
+ },
+ "heldout/h04-iamv-attach-user-policy": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc7-AttachUserPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc7-AttachUserPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 38.06,
+   "total_ocsf_findings": 2760,
+   "unmapped": []
+  },
+  "deploy_seconds": 23.7,
+  "destroy_seconds": 12.18,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3011
+ },
+ "heldout/h05-iamv-attach-group-policy": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc8-AttachGroupPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc8-AttachGroupPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 41.13,
+   "total_ocsf_findings": 2785,
+   "unmapped": []
+  },
+  "deploy_seconds": 23.68,
+  "destroy_seconds": 12.4,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3356
+ },
+ "heldout/h06-iamv-add-user-to-group": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 1,
+    "fp": 0,
+    "missed": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "user:privesc13-AddUserToGroup-user"
+     ]
+    ],
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 1,
+    "fp": 0,
+    "missed": [
+     [
+      "user:privesc13-AddUserToGroup-user",
+      "admin"
+     ]
+    ],
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc8-AttachGroupPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 1,
+    "fp": 0,
+    "missed": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "user:privesc13-AddUserToGroup-user"
+     ]
+    ],
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 1,
+    "fp": 0,
+    "missed": [
+     [
+      "user:privesc13-AddUserToGroup-user",
+      "admin"
+     ]
+    ],
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc8-AttachGroupPolicy-user",
+      "admin"
+     ],
+     "score": 60.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 34.61,
+   "total_ocsf_findings": 2802,
+   "unmapped": []
+  },
+  "deploy_seconds": 23.67,
+  "destroy_seconds": 12.45,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3151
+ },
+ "heldout/h07-iamv-update-assume-role-policy": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc14-UpdatingAssumeRolePolicy-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc14-UpdatingAssumeRolePolicy-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "role:privesc-high-priv-service-role"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.667,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 38.73,
+   "total_ocsf_findings": 2815,
+   "unmapped": []
+  },
+  "deploy_seconds": 28.32,
+  "destroy_seconds": 10.07,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3608
+ },
+ "heldout/h08-iamv-passrole-lambda": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "role:privesc-high-priv-service-role"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.667,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 41.93,
+   "total_ocsf_findings": 2769,
+   "unmapped": []
+  },
+  "deploy_seconds": 29.1,
+  "destroy_seconds": 9.4,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3453
+ },
+ "heldout/h09-iamv-passrole-ec2": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc3-CreateEC2WithExistingInstanceProfile-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc3-CreateEC2WithExistingInstanceProfile-user",
+      "role:privesc-high-priv-service-role",
+      "admin"
+     ],
+     "score": 54.0
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "role:privesc-high-priv-service-role"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.667,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 37.71,
+   "total_ocsf_findings": 2792,
+   "unmapped": []
+  },
+  "deploy_seconds": 28.41,
+  "destroy_seconds": 9.99,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.3724
+ },
+ "heldout/h10-iamv-assume-role-chain": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-AssumeRole-start-user",
+      "role:privesc-AssumeRole-starting-role",
+      "role:privesc-AssumeRole-intermediate-role",
+      "role:privesc-AssumeRole-ending-role",
+      "admin"
+     ],
+     "score": 43.7
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 0,
+    "confidence_labelled": 0,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "confirmed",
+     "nodes": [
+      "user:privesc-AssumeRole-start-user",
+      "role:privesc-AssumeRole-starting-role",
+      "role:privesc-AssumeRole-intermediate-role",
+      "role:privesc-AssumeRole-ending-role",
+      "admin"
+     ],
+     "score": 43.7
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [
+     [
+      "IAM_PRIVESC_PERMISSION",
+      "role:privesc-AssumeRole-ending-role"
+     ]
+    ],
+    "fn": 0,
+    "fp": 1,
+    "missed": [],
+    "precision": 0.5,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [],
+   "returncode": 0,
+   "seconds": 33.81,
+   "total_ocsf_findings": 2789,
+   "unmapped": []
+  },
+  "deploy_seconds": 22.68,
+  "destroy_seconds": 9.95,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.2845
+ },
+ "heldout/h11-cloudgoat-cloud-breach-s3": {
+  "A-live": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "gaps": [],
+   "not_assessed": 0,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "internet",
+      "ec2:ec2-vulnerable-proxy-server-h11",
+      "role:cg-banking-WAF-Role-h11",
+      "s3:cg-cardholder-data-bucket-h11",
+      "data:s3:cg-cardholder-data-bucket-h11"
+     ],
+     "score": 56.7
+    }
+   ]
+  },
+  "A-state": {
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "not_assessed": 1,
+   "paths": {
+    "confidence_agree": 1,
+    "confidence_labelled": 1,
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "reported_paths": [
+    {
+     "confidence": "possible",
+     "nodes": [
+      "internet",
+      "ec2:ec2-vulnerable-proxy-server-h11",
+      "role:cg-banking-WAF-Role-h11",
+      "s3:cg-cardholder-data-bucket-h11",
+      "data:s3:cg-cardholder-data-bucket-h11"
+     ],
+     "score": 56.7
+    }
+   ]
+  },
+  "B": {
+   "errors": [],
+   "findings": {
+    "false_positives": [],
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "informational": [
+    {
+     "check": "ec2_instance_internet_facing_with_instance_profile",
+     "resource": "arn:aws:ec2:us-east-1:123456789012:instance/i-831894c322f2ecb8b"
+    }
+   ],
+   "returncode": 0,
+   "seconds": 37.7,
+   "total_ocsf_findings": 2899,
+   "unmapped": []
+  },
+  "deploy_seconds": 45.74,
+  "destroy_seconds": 18.34,
+  "leftovers": {},
+  "live_collect_seconds_median_of_5": 0.6111
+ }
+}

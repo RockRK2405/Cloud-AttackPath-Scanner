@@ -86,4 +86,15 @@ as "not run", not as a miss by Prowler.
 Tool versions and settings are written to `results/versions.json` on every run.
 
 ## Change log
-(empty: no changes after the first run yet)
+* 2026-12-28: Prowler check `ec2_instance_internet_facing_with_instance_profile` (found in Prowler 5.55.0 after the protocol was written) is reported as informational only, not scored, so the pre-registered mapping is unchanged.
+* 2026-12-28: tool A is split into A-plan, A-state and A-live (same engine, three inputs) so the simulator run is reported separately from plan mode.
+* 2026-12-28: **h06 held-out miss, disputed but kept.** Ground truth expects
+  `user:privesc13-AddUserToGroup-user → admin`. On review after the first run, the only group in
+  the scenario (`privesc8-AttachGroupPolicy-group`) has no policies; the `AttachGroupPolicy`
+  permission is attached to the privesc8 *user*. Joining that group grants nothing, so we believe
+  the expected path is wrong (in the full IAM Vulnerable lab an admin group exists). Per the
+  rules, ground truth is not edited and the result is counted as a miss.
+* 2026-12-28: simulator-mode false positives come from moto fidelity, not the analysis, and are
+  counted anyway: moto does not store **user** permissions boundaries (safe03 → admin path in
+  A-state and A-live), and moto's state lists no instance security groups, which PathBreaker
+  treats as "not assessed" (possible).

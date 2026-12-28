@@ -1,0 +1,491 @@
+{
+ "estate": {
+  "choke_points": [
+   {
+    "key": "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+    "paths": [
+     "42621cd5e3bc",
+     "5fd2aed97f29",
+     "2c7669fbd97e",
+     "7d8d953b3ccb"
+    ],
+    "score": 243.0
+   },
+   {
+    "key": "deny|role:dev05-report-role|secretsmanager:GetSecretValue|arn:aws:secretsmanager:us-east-1:123456789012:secret:dev05-db-credentials-??????",
+    "paths": [
+     "840af09c1fbe",
+     "0f6fa4f5ab16",
+     "55fe7bddf92c",
+     "c1b93b87926e"
+    ],
+    "score": 243.0
+   },
+   {
+    "key": "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group",
+    "paths": [
+     "1f4d5f5c9da0",
+     "1f4d5f5c9da0",
+     "79450d2d8467",
+     "113a7b80a207"
+    ],
+    "score": 228.0
+   },
+   {
+    "key": "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::cg-cardholder-data-bucket-h11/*",
+    "paths": [
+     "523daac9ad51",
+     "8458c54a3690",
+     "8a514470c1e4",
+     "80d05d05bebd"
+    ],
+    "score": 218.7
+   },
+   {
+    "key": "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+    "paths": [
+     "c3e14a9c3365",
+     "9674b63eda3b",
+     "764a73e72710",
+     "7ed4cd96db37"
+    ],
+    "score": 218.7
+   }
+  ],
+  "high": 62,
+  "paths": 1873,
+  "plans": [
+   {
+    "k": 1,
+    "keys": [
+     "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+    ],
+    "method": "optimal",
+    "pct_paths": 6.5,
+    "pct_score": 7.0
+   },
+   {
+    "k": 3,
+    "keys": [
+     "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+     "deny|role:dev05-report-role|secretsmanager:GetSecretValue|arn:aws:secretsmanager:us-east-1:123456789012:secret:dev05-db-credentials-??????",
+     "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group"
+    ],
+    "method": "approximate (greedy)",
+    "pct_paths": 19.4,
+    "pct_score": 20.6
+   },
+   {
+    "k": 5,
+    "keys": [
+     "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+     "deny|role:dev05-report-role|secretsmanager:GetSecretValue|arn:aws:secretsmanager:us-east-1:123456789012:secret:dev05-db-credentials-??????",
+     "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group",
+     "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::cg-cardholder-data-bucket-h11/*",
+     "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+    ],
+    "method": "approximate (greedy)",
+    "pct_paths": 32.3,
+    "pct_score": 33.2
+   }
+  ]
+ },
+ "per_scenario_pct_high_score_removed": {
+  "dev01-public-ec2-to-s3": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "dev02-passrole-ec2": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "dev04-policy-edit": {
+   "1": 52.6,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "dev05-public-lambda-secret": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "dev06-public-bucket": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h01-iamv-create-policy-version": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h03-iamv-create-access-key": {
+   "1": 32.1,
+   "3": 67.9,
+   "5": 67.9
+  },
+  "h04-iamv-attach-user-policy": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h05-iamv-attach-group-policy": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h06-iamv-add-user-to-group": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h07-iamv-update-assume-role-policy": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h08-iamv-passrole-lambda": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h09-iamv-passrole-ec2": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  },
+  "h11-cloudgoat-cloud-breach-s3": {
+   "1": 100.0,
+   "3": 100.0,
+   "5": 100.0
+  }
+ },
+ "proofs": {
+  "dev01-public-ec2-to-s3": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "unsupported": {}
+  },
+  "dev02-passrole-ec2": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:dev02-ci-user|iam:PassRole|arn:aws:iam::123456789012:role/dev02-admin-role"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:dev02-ci-user|iam:PassRole|arn:aws:iam::123456789012:role/dev02-admin-role"
+   ],
+   "unsupported": {}
+  },
+  "dev03-assume-chain": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 0,
+   "keys": [
+    "deny|role:dev03-ops|sts:AssumeRole|arn:aws:iam::123456789012:role/dev03-breakglass"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|role:dev03-ops|sts:AssumeRole|arn:aws:iam::123456789012:role/dev03-breakglass"
+   ],
+   "unsupported": {}
+  },
+  "dev04-policy-edit": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 1,
+   "high_before": 2,
+   "keys": [
+    "deny|user:dev04-developer|iam:PutUserPolicy|arn:aws:iam::123456789012:user/dev04-developer"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:dev04-developer|iam:PutUserPolicy|arn:aws:iam::123456789012:user/dev04-developer"
+   ],
+   "unsupported": {}
+  },
+  "dev05-public-lambda-secret": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|role:dev05-report-role|secretsmanager:GetSecretValue|arn:aws:secretsmanager:us-east-1:123456789012:secret:dev05-db-credentials-??????"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|role:dev05-report-role|secretsmanager:GetSecretValue|arn:aws:secretsmanager:us-east-1:123456789012:secret:dev05-db-credentials-??????"
+   ],
+   "unsupported": {}
+  },
+  "dev06-public-bucket": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "s3-bpa|s3:pb-dev06-marketing-exports"
+   ],
+   "proven": true,
+   "templated": [
+    "s3-bpa|s3:pb-dev06-marketing-exports"
+   ],
+   "unsupported": {}
+  },
+  "dev07-mfa-condition": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 0,
+   "keys": [
+    "deny|user:dev07-oncall|sts:AssumeRole|arn:aws:iam::123456789012:role/dev07-admin"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:dev07-oncall|sts:AssumeRole|arn:aws:iam::123456789012:role/dev07-admin"
+   ],
+   "unsupported": {}
+  },
+  "h01-iamv-create-policy-version": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc1-CreateNewPolicyVersion-user|iam:CreatePolicyVersion|arn:aws:iam::123456789012:policy/privesc1-CreateNewPolicyVersion"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc1-CreateNewPolicyVersion-user|iam:CreatePolicyVersion|arn:aws:iam::123456789012:policy/privesc1-CreateNewPolicyVersion"
+   ],
+   "unsupported": {}
+  },
+  "h02-iamv-set-default-policy-version": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 0,
+   "keys": [
+    "deny|user:privesc2-SetExistingDefaultPolicyVersion-user|iam:SetDefaultPolicyVersion|arn:aws:iam::123456789012:policy/privesc2-SetExistingDefaultPolicyVersion"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc2-SetExistingDefaultPolicyVersion-user|iam:SetDefaultPolicyVersion|arn:aws:iam::123456789012:policy/privesc2-SetExistingDefaultPolicyVersion"
+   ],
+   "unsupported": {}
+  },
+  "h03-iamv-create-access-key": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 2,
+   "high_before": 3,
+   "keys": [
+    "deny|user:privesc4-CreateAccessKey-user|iam:CreateAccessKey|arn:aws:iam::123456789012:user/privesc-sre-user"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc4-CreateAccessKey-user|iam:CreateAccessKey|arn:aws:iam::123456789012:user/privesc-sre-user"
+   ],
+   "unsupported": {}
+  },
+  "h04-iamv-attach-user-policy": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc7-AttachUserPolicy-user|iam:AttachUserPolicy|arn:aws:iam::123456789012:user/privesc7-AttachUserPolicy-user"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc7-AttachUserPolicy-user|iam:AttachUserPolicy|arn:aws:iam::123456789012:user/privesc7-AttachUserPolicy-user"
+   ],
+   "unsupported": {}
+  },
+  "h05-iamv-attach-group-policy": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group"
+   ],
+   "unsupported": {}
+  },
+  "h06-iamv-add-user-to-group": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc8-AttachGroupPolicy-user|iam:AttachGroupPolicy|arn:aws:iam::123456789012:group/privesc8-AttachGroupPolicy-group"
+   ],
+   "unsupported": {}
+  },
+  "h07-iamv-update-assume-role-policy": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc14-UpdatingAssumeRolePolicy-user|iam:UpdateAssumeRolePolicy|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc14-UpdatingAssumeRolePolicy-user|iam:UpdateAssumeRolePolicy|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "unsupported": {}
+  },
+  "h08-iamv-passrole-lambda": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc15-PassExistingRoleToNewLambdaThenInvoke-user|iam:PassRole|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc15-PassExistingRoleToNewLambdaThenInvoke-user|iam:PassRole|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "unsupported": {}
+  },
+  "h09-iamv-passrole-ec2": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|user:privesc3-CreateEC2WithExistingInstanceProfile-user|iam:PassRole|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|user:privesc3-CreateEC2WithExistingInstanceProfile-user|iam:PassRole|arn:aws:iam::123456789012:role/privesc-high-priv-service-role"
+   ],
+   "unsupported": {}
+  },
+  "h10-iamv-assume-role-chain": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 0,
+   "keys": [
+    "deny|role:privesc-AssumeRole-intermediate-role|sts:AssumeRole|arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|role:privesc-AssumeRole-intermediate-role|sts:AssumeRole|arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role"
+   ],
+   "unsupported": {}
+  },
+  "h11-cloudgoat-cloud-breach-s3": {
+   "checks": {
+    "fmt": "ok",
+    "graph": "ok",
+    "plan": "ok",
+    "validate": "ok"
+   },
+   "high_after": 0,
+   "high_before": 1,
+   "keys": [
+    "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::cg-cardholder-data-bucket-h11/*"
+   ],
+   "proven": true,
+   "templated": [
+    "deny|role:cg-banking-WAF-Role-h11|s3:GetObject|arn:aws:s3:::cg-cardholder-data-bucket-h11/*"
+   ],
+   "unsupported": {}
+  }
+ }
+}

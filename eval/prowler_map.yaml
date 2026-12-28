@@ -1,0 +1,23 @@
+# Prowler check id -> PathBreaker misconfiguration category (docs/EVALUATION.md).
+# Written with the protocol, before any tool was run. Checks marked `exclude` were considered
+# but measure something else (write access) and are not scored.
+prefix_map:
+  ec2_securitygroup_allow_ingress_from_internet_to_: SG_OPEN_TO_INTERNET
+exact_map:
+  ec2_instance_public_ip: INSTANCE_PUBLIC_IP
+  s3_bucket_public_access: S3_PUBLIC_READ
+  s3_bucket_public_list_acl: S3_PUBLIC_READ
+  iam_aws_attached_policy_no_administrative_privileges: IAM_ADMIN_EQUIVALENT
+  iam_customer_attached_policy_no_administrative_privileges: IAM_ADMIN_EQUIVALENT
+  iam_inline_policy_no_administrative_privileges: IAM_ADMIN_EQUIVALENT
+  iam_policy_allows_privilege_escalation: IAM_PRIVESC_PERMISSION
+  iam_inline_policy_allows_privilege_escalation: IAM_PRIVESC_PERMISSION
+  awslambda_function_url_public: LAMBDA_PUBLIC
+  awslambda_function_not_publicly_accessible: LAMBDA_PUBLIC
+exclude:
+  - s3_bucket_policy_public_write_access
+  - s3_bucket_public_write_acl
+# Reported separately (not part of the pre-registered mapping): the Prowler check closest to an
+# attack path. Shown for transparency in results/summary.md.
+informational:
+  - ec2_instance_internet_facing_with_instance_profile
