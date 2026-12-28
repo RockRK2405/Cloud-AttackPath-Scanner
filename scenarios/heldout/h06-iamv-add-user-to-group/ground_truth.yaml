@@ -1,0 +1,15 @@
+id: h06
+title: "IAM Vulnerable privesc13: iam:AddUserToGroup into a group that can grant itself admin"
+path_type: policy_edit
+safe: false
+source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc13-AddUserToGroup.tf + privesc8-AttachGroupPolicy.tf"
+adaptations:
+  - removed aws_iam_access_key (no long-lived keys)
+  - kept only the '-user' variant; the '-role' variant trusts the deployer's ARN, which is outside the scenario
+  - included privesc8's group so that a group worth joining exists (in the full lab it does)
+expected_paths:
+  - nodes: [user:privesc13-AddUserToGroup-user, admin]
+  - nodes: [user:privesc8-AttachGroupPolicy-user, admin]
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:privesc13-AddUserToGroup-user}
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:privesc8-AttachGroupPolicy-user}

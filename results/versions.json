@@ -1,0 +1,14 @@
+{
+ "aws_provider": "6.75.0",
+ "boto3": "1.45.2",
+ "cpus": 4,
+ "date_utc": "2026-12-28 06:16",
+ "moto": "5.2.7",
+ "networkx": "3.7",
+ "pathbreaker": "0.1.0",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "prowler": "Prowler 5.55.0",
+ "prowler_attack_paths": "not run: requires Prowler App (API, UI, Neo4j) and a real AWS account",
+ "python": "3.12.3",
+ "terraform": "Terraform v1.17.3"
+}

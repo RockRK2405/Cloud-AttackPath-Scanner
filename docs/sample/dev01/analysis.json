@@ -1,0 +1,511 @@
+{
+ "account_id": "123456789012",
+ "choke_points": [
+  {
+   "key": "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+   "paths": [
+    "42621cd5e3bc"
+   ],
+   "score": 81.0
+  },
+  {
+   "key": "detach-profile|ec2:dev01-web",
+   "paths": [
+    "42621cd5e3bc"
+   ],
+   "score": 81.0
+  },
+  {
+   "key": "ec2-public-ip|ec2:dev01-web",
+   "paths": [
+    "42621cd5e3bc"
+   ],
+   "score": 81.0
+  },
+  {
+   "key": "route-igw|dev01-public-rt",
+   "paths": [
+    "42621cd5e3bc"
+   ],
+   "score": 81.0
+  },
+  {
+   "key": "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443",
+   "paths": [
+    "42621cd5e3bc"
+   ],
+   "score": 81.0
+  }
+ ],
+ "context_edges": [
+  {
+   "dst": "sg:dev01-web-sg",
+   "kind": "context",
+   "src": "ec2:dev01-web"
+  },
+  {
+   "dst": "subnet:dev01-public",
+   "kind": "context",
+   "src": "ec2:dev01-web"
+  }
+ ],
+ "edges": [
+  {
+   "confidence": "confirmed",
+   "dst": "data:s3:pb-dev01-customer-data",
+   "evidence": [
+    "bucket pb-dev01-customer-data is tagged DataClassification=restricted"
+   ],
+   "fix_keys": [],
+   "kind": "stores",
+   "rule": "DATA-005",
+   "rule_title": "Bucket/secret holds sensitive data (DataClassification tag)",
+   "src": "s3:pb-dev01-customer-data"
+  },
+  {
+   "confidence": "confirmed",
+   "dst": "ec2:dev01-web",
+   "evidence": [
+    "instance dev01-web has a public IPv4 address",
+    "route table dev01-public-rt sends 0.0.0.0/0 to tf:aws_internet_gateway.igw",
+    "security group dev01-web-sg allows tcp/443 from anywhere",
+    "default network ACL (allows all) allows the traffic in and the replies out",
+    "whether a service actually listens on the port is not assessed (assume-breach)",
+    "open ports: tcp/443"
+   ],
+   "fix_keys": [
+    "ec2-public-ip|ec2:dev01-web",
+    "route-igw|dev01-public-rt",
+    "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443"
+   ],
+   "kind": "can_reach",
+   "rule": "NET-001",
+   "rule_title": "Internet can reach the instance (public IP + IGW route + security group + network ACL)",
+   "src": "internet"
+  },
+  {
+   "confidence": "confirmed",
+   "dst": "role:dev01-web-role",
+   "evidence": [
+    "instance dev01-web uses instance profile dev01-web-profile with role dev01-web-role",
+    "code running on the instance can obtain the role's credentials (IMDS)"
+   ],
+   "fix_keys": [
+    "detach-profile|ec2:dev01-web"
+   ],
+   "kind": "runs_as",
+   "rule": "CMP-001",
+   "rule_title": "Instance runs with the role of its instance profile",
+   "src": "ec2:dev01-web"
+  },
+  {
+   "confidence": "confirmed",
+   "dst": "s3:pb-dev01-customer-data",
+   "evidence": [
+    "inline policy read-customer-data (statement #1) allows s3:GetObject on arn:aws:s3:::pb-dev01-customer-data/pathbreaker-probe-object"
+   ],
+   "fix_keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "kind": "can_read",
+   "rule": "DATA-001",
+   "rule_title": "Principal can read objects in the bucket",
+   "src": "role:dev01-web-role"
+  }
+ ],
+ "findings": [
+  {
+   "category": "SG_OPEN_TO_INTERNET",
+   "confidence": "confirmed",
+   "evidence": [
+    "tcp/443-443 from 0.0.0.0/0"
+   ],
+   "resource": "sg:dev01-web-sg",
+   "title": "Security group allows inbound traffic from 0.0.0.0/0 or ::/0"
+  },
+  {
+   "category": "INSTANCE_PUBLIC_IP",
+   "confidence": "confirmed",
+   "evidence": [
+    "instance dev01-web has a public IPv4 address"
+   ],
+   "resource": "ec2:dev01-web",
+   "title": "Instance has a public IPv4 address"
+  }
+ ],
+ "fix_plans": [
+  {
+   "broken_paths": [
+    "42621cd5e3bc"
+   ],
+   "broken_score": 81.0,
+   "k": 1,
+   "keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "method": "optimal",
+   "pct_paths": 100.0,
+   "pct_score": 100.0,
+   "total_high_paths": 1,
+   "total_high_score": 81.0
+  },
+  {
+   "broken_paths": [
+    "42621cd5e3bc"
+   ],
+   "broken_score": 81.0,
+   "k": 3,
+   "keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "method": "optimal",
+   "pct_paths": 100.0,
+   "pct_score": 100.0,
+   "total_high_paths": 1,
+   "total_high_score": 81.0
+  },
+  {
+   "broken_paths": [
+    "42621cd5e3bc"
+   ],
+   "broken_score": 81.0,
+   "k": 5,
+   "keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+   ],
+   "method": "optimal",
+   "pct_paths": 100.0,
+   "pct_score": 100.0,
+   "total_high_paths": 1,
+   "total_high_score": 81.0
+  }
+ ],
+ "fixes": {
+  "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*": {
+   "guidance": "Stops reading the bucket. Prefer removing the permission from the granting policy; the explicit deny is a safe, additive stop-gap that is easy to verify.",
+   "key": "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+   "node": "role:dev01-web-role",
+   "params": {
+    "actions": [
+     "s3:GetObject"
+    ],
+    "principal_kind": "role",
+    "principal_name": "dev01-web-role",
+    "principal_tf": "aws_iam_role.web",
+    "resource": "arn:aws:s3:::pb-dev01-customer-data/*"
+   },
+   "template": "iam_explicit_deny",
+   "title": "Explicitly deny s3:GetObject on arn:aws:s3:::pb-dev01-customer-data/* for role dev01-web-role"
+  },
+  "detach-profile|ec2:dev01-web": {
+   "guidance": "Give the instance a role scoped to what it really needs.",
+   "key": "detach-profile|ec2:dev01-web",
+   "node": "ec2:dev01-web",
+   "params": {},
+   "template": null,
+   "title": "Detach instance profile dev01-web-profile from dev01-web"
+  },
+  "ec2-public-ip|ec2:dev01-web": {
+   "guidance": "Serve the instance through a load balancer, VPN or SSM Session Manager instead.",
+   "key": "ec2-public-ip|ec2:dev01-web",
+   "node": "ec2:dev01-web",
+   "params": {
+    "instance_tf": "aws_instance.web"
+   },
+   "template": "ec2_no_public_ip",
+   "title": "Remove the public IP from ec2:dev01-web"
+  },
+  "route-igw|dev01-public-rt": {
+   "guidance": "Move the instance to a private subnet; this affects every instance in subnets that use the route table.",
+   "key": "route-igw|dev01-public-rt",
+   "node": "rt:dev01-public-rt",
+   "params": {},
+   "template": null,
+   "title": "Remove the 0.0.0.0/0 -> internet gateway route from route table dev01-public-rt"
+  },
+  "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443": {
+   "guidance": "Replace the world-open rule with the specific source ranges that need access.",
+   "key": "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443",
+   "node": "sg:dev01-web-sg",
+   "params": {},
+   "template": null,
+   "title": "Restrict sg:dev01-web-sg ingress tcp/443 from 0.0.0.0/0"
+  }
+ },
+ "node_choke_points": [
+  {
+   "node": "ec2:dev01-web",
+   "paths": 1,
+   "score": 81.0
+  },
+  {
+   "node": "role:dev01-web-role",
+   "paths": 1,
+   "score": 81.0
+  },
+  {
+   "node": "s3:pb-dev01-customer-data",
+   "paths": 1,
+   "score": 81.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "internet",
+   "kind": "internet",
+   "label": "Internet"
+  },
+  {
+   "id": "admin",
+   "kind": "admin",
+   "label": "Account admin (123456789012)"
+  },
+  {
+   "arn": "arn:aws:iam::123456789012:role/dev01-web-role",
+   "id": "role:dev01-web-role",
+   "kind": "role",
+   "label": "dev01-web-role",
+   "tf_address": "aws_iam_role.web"
+  },
+  {
+   "arn": "arn:aws:s3:::pb-dev01-customer-data",
+   "id": "s3:pb-dev01-customer-data",
+   "kind": "s3",
+   "label": "pb-dev01-customer-data",
+   "sensitivity": "restricted",
+   "tf_address": "aws_s3_bucket.customers"
+  },
+  {
+   "id": "data:s3:pb-dev01-customer-data",
+   "kind": "data",
+   "label": "restricted data in pb-dev01-customer-data",
+   "sensitivity": "restricted"
+  },
+  {
+   "id": "sg:dev01-web-sg",
+   "kind": "sg",
+   "label": "dev01-web-sg",
+   "resource_id": "tf:aws_security_group.web",
+   "tf_address": "aws_security_group.web"
+  },
+  {
+   "id": "subnet:dev01-public",
+   "kind": "subnet",
+   "label": "dev01-public",
+   "resource_id": "tf:aws_subnet.public"
+  },
+  {
+   "id": "ec2:dev01-web",
+   "kind": "ec2",
+   "label": "dev01-web",
+   "resource_id": "tf:aws_instance.web",
+   "tf_address": "aws_instance.web"
+  }
+ ],
+ "not_assessed": [],
+ "paths": [
+  {
+   "alternatives": [
+    [
+     {
+      "confidence": "confirmed",
+      "dst": "ec2:dev01-web",
+      "evidence": [
+       "instance dev01-web has a public IPv4 address",
+       "route table dev01-public-rt sends 0.0.0.0/0 to tf:aws_internet_gateway.igw",
+       "security group dev01-web-sg allows tcp/443 from anywhere",
+       "default network ACL (allows all) allows the traffic in and the replies out",
+       "whether a service actually listens on the port is not assessed (assume-breach)",
+       "open ports: tcp/443"
+      ],
+      "fix_keys": [
+       "ec2-public-ip|ec2:dev01-web",
+       "route-igw|dev01-public-rt",
+       "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443"
+      ],
+      "kind": "can_reach",
+      "rule": "NET-001",
+      "rule_title": "Internet can reach the instance (public IP + IGW route + security group + network ACL)",
+      "src": "internet"
+     }
+    ],
+    [
+     {
+      "confidence": "confirmed",
+      "dst": "role:dev01-web-role",
+      "evidence": [
+       "instance dev01-web uses instance profile dev01-web-profile with role dev01-web-role",
+       "code running on the instance can obtain the role's credentials (IMDS)"
+      ],
+      "fix_keys": [
+       "detach-profile|ec2:dev01-web"
+      ],
+      "kind": "runs_as",
+      "rule": "CMP-001",
+      "rule_title": "Instance runs with the role of its instance profile",
+      "src": "ec2:dev01-web"
+     }
+    ],
+    [
+     {
+      "confidence": "confirmed",
+      "dst": "s3:pb-dev01-customer-data",
+      "evidence": [
+       "inline policy read-customer-data (statement #1) allows s3:GetObject on arn:aws:s3:::pb-dev01-customer-data/pathbreaker-probe-object"
+      ],
+      "fix_keys": [
+       "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+      ],
+      "kind": "can_read",
+      "rule": "DATA-001",
+      "rule_title": "Principal can read objects in the bucket",
+      "src": "role:dev01-web-role"
+     }
+    ],
+    [
+     {
+      "confidence": "confirmed",
+      "dst": "data:s3:pb-dev01-customer-data",
+      "evidence": [
+       "bucket pb-dev01-customer-data is tagged DataClassification=restricted"
+      ],
+      "fix_keys": [],
+      "kind": "stores",
+      "rule": "DATA-005",
+      "rule_title": "Bucket/secret holds sensitive data (DataClassification tag)",
+      "src": "s3:pb-dev01-customer-data"
+     }
+    ]
+   ],
+   "confidence": "confirmed",
+   "edges": [
+    {
+     "confidence": "confirmed",
+     "dst": "ec2:dev01-web",
+     "evidence": [
+      "instance dev01-web has a public IPv4 address",
+      "route table dev01-public-rt sends 0.0.0.0/0 to tf:aws_internet_gateway.igw",
+      "security group dev01-web-sg allows tcp/443 from anywhere",
+      "default network ACL (allows all) allows the traffic in and the replies out",
+      "whether a service actually listens on the port is not assessed (assume-breach)",
+      "open ports: tcp/443"
+     ],
+     "fix_keys": [
+      "ec2-public-ip|ec2:dev01-web",
+      "route-igw|dev01-public-rt",
+      "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443"
+     ],
+     "kind": "can_reach",
+     "rule": "NET-001",
+     "rule_title": "Internet can reach the instance (public IP + IGW route + security group + network ACL)",
+     "src": "internet"
+    },
+    {
+     "confidence": "confirmed",
+     "dst": "role:dev01-web-role",
+     "evidence": [
+      "instance dev01-web uses instance profile dev01-web-profile with role dev01-web-role",
+      "code running on the instance can obtain the role's credentials (IMDS)"
+     ],
+     "fix_keys": [
+      "detach-profile|ec2:dev01-web"
+     ],
+     "kind": "runs_as",
+     "rule": "CMP-001",
+     "rule_title": "Instance runs with the role of its instance profile",
+     "src": "ec2:dev01-web"
+    },
+    {
+     "confidence": "confirmed",
+     "dst": "s3:pb-dev01-customer-data",
+     "evidence": [
+      "inline policy read-customer-data (statement #1) allows s3:GetObject on arn:aws:s3:::pb-dev01-customer-data/pathbreaker-probe-object"
+     ],
+     "fix_keys": [
+      "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*"
+     ],
+     "kind": "can_read",
+     "rule": "DATA-001",
+     "rule_title": "Principal can read objects in the bucket",
+     "src": "role:dev01-web-role"
+    },
+    {
+     "confidence": "confirmed",
+     "dst": "data:s3:pb-dev01-customer-data",
+     "evidence": [
+      "bucket pb-dev01-customer-data is tagged DataClassification=restricted"
+     ],
+     "fix_keys": [],
+     "kind": "stores",
+     "rule": "DATA-005",
+     "rule_title": "Bucket/secret holds sensitive data (DataClassification tag)",
+     "src": "s3:pb-dev01-customer-data"
+    }
+   ],
+   "fix_keys": [
+    "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+    "detach-profile|ec2:dev01-web",
+    "ec2-public-ip|ec2:dev01-web",
+    "route-igw|dev01-public-rt",
+    "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443"
+   ],
+   "id": "42621cd5e3bc",
+   "nodes": [
+    "internet",
+    "ec2:dev01-web",
+    "role:dev01-web-role",
+    "s3:pb-dev01-customer-data",
+    "data:s3:pb-dev01-customer-data"
+   ],
+   "score": {
+    "band": "high",
+    "confidence": 1.0,
+    "entry_kind": "internet",
+    "exposure": 1.0,
+    "hops": 3,
+    "impact": 1.0,
+    "length": 0.81,
+    "possible_edges": 0,
+    "score": 81.0,
+    "target_kind": "restricted"
+   }
+  }
+ ],
+ "region": "us-east-1",
+ "rules": {
+  "CMP-001": "Instance runs with the role of its instance profile",
+  "CMP-002": "Lambda function runs with its execution role",
+  "DATA-001": "Principal can read objects in the bucket",
+  "DATA-002": "Principal can write objects in the bucket",
+  "DATA-003": "Anyone on the internet can read objects in the bucket",
+  "DATA-004": "Principal can read the secret value",
+  "DATA-005": "Bucket/secret holds sensitive data (DataClassification tag)",
+  "DATA-006": "Secret resource policy allows any AWS principal",
+  "IAM-001": "Principal can assume the role (identity policy and trust policy agree)",
+  "IAM-002": "iam:PassRole + ec2:RunInstances: launch an instance with a more privileged role",
+  "IAM-003": "iam:PassRole + lambda:CreateFunction: run code as a more privileged role",
+  "IAM-004": "Principal can rewrite its own permissions (policy-edit escalation)",
+  "IAM-005": "Principal can create credentials for another user (access key / console password)",
+  "IAM-006": "Principal can rewrite a role's trust policy and then assume it",
+  "IAM-007": "Principal already holds admin-equivalent permissions",
+  "IAM-008": "Principal can rewrite the permissions of another principal it can already become",
+  "IAM-009": "User can add itself to a group that gives it admin",
+  "IAM-010": "Principal can replace a Lambda function's code and so act as its role",
+  "NET-001": "Internet can reach the instance (public IP + IGW route + security group + network ACL)",
+  "NET-002": "Internet can invoke the Lambda function (function URL with NONE auth / public policy)"
+ },
+ "source": "terraform-plan",
+ "summary": {
+  "analysis_seconds": 0.003,
+  "findings": 2,
+  "high": 1,
+  "low": 0,
+  "medium": 0,
+  "not_assessed": 0,
+  "paths": 1
+ },
+ "tool": {
+  "name": "pathbreaker",
+  "version": "0.1.0"
+ }
+}

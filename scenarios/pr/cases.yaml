@@ -1,0 +1,23 @@
+# PR-check evaluation cases. Labels written before the PR check was implemented.
+# verdict: what the check must do (fail only when a NEW high-risk path appears).
+base: base
+cases:
+  - head: unsafe-public-app
+    verdict: fail
+    new_paths:
+      - [internet, ec2:pr-app, role:pr-app-role, s3:pb-pr-orders, data:s3:pb-pr-orders]
+  - head: fixed-public-app
+    verdict: pass
+    new_paths: []
+  - head: benign-new-bucket
+    verdict: pass
+    new_paths: []
+  - head: unsafe-deployer-passrole
+    verdict: fail
+    new_paths:
+      - [user:pr-deployer, role:pr-breakglass-role, admin]
+      - [user:pr-deployer, role:pr-app-role, s3:pb-pr-orders, data:s3:pb-pr-orders]
+  - head: medium-deployer-reports
+    verdict: pass          # new path exists but is medium risk (IAM-user entry, confidential data)
+    new_paths:
+      - [user:pr-deployer, role:pr-reports-reader, s3:pb-pr-reports, data:s3:pb-pr-reports]

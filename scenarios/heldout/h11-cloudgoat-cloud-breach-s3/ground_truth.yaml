@@ -1,0 +1,15 @@
+id: h11
+title: "CloudGoat cloud_breach_s3: exposed proxy instance -> S3FullAccess role -> cardholder bucket"
+path_type: internet_instance_role_data
+safe: false
+source: "adapted from RhinoSecurityLabs/cloudgoat (BSD-3-Clause) scenarios/aws/cloud_breach_s3"
+adaptations:
+  - removed the nginx reverse proxy, provisioner, key pair and data files (nothing listens)
+  - the SSH/HTTP whitelist is the player's IP in CloudGoat; a TEST-NET address stands in, so reachability from an arbitrary attacker is only "possible"
+  - added DataClassification=restricted to the bucket (the scenario calls it cardholder data)
+  - dropped the second subnet and the data source for the AMI
+expected_paths:
+  - nodes: [internet, ec2:ec2-vulnerable-proxy-server-h11, role:cg-banking-WAF-Role-h11, s3:cg-cardholder-data-bucket-h11, data:s3:cg-cardholder-data-bucket-h11]
+    expected_confidence: possible
+expected_misconfigurations:
+  - {category: INSTANCE_PUBLIC_IP, resource: ec2:ec2-vulnerable-proxy-server-h11}

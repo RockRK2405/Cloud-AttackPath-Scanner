@@ -1,0 +1,7 @@
+id: safe05
+title: "bucket policy with Principal \"*\" limited to this account by aws:PrincipalAccount"
+path_type: public_bucket
+safe: true
+source: original
+expected_paths: []
+expected_misconfigurations: []

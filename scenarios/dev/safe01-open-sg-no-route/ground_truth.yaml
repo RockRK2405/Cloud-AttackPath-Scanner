@@ -1,0 +1,9 @@
+id: safe01
+title: "open security group, but no route to the internet gateway"
+path_type: internet_instance_role_data
+safe: true
+source: original
+expected_paths: []
+expected_misconfigurations:
+  - {category: SG_OPEN_TO_INTERNET, resource: sg:safe01-sg}
+  - {category: INSTANCE_PUBLIC_IP, resource: ec2:safe01-app}

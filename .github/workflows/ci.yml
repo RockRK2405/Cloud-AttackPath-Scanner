@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (pinned)
+        run: make setup
+      - name: Terraform + AWS provider (checksums verified)
+        run: make tools
+      - name: Lint, types, tests, hygiene
+        env:
+          PATHBREAKER_REQUIRE_TERRAFORM: "1"   # fix-proof tests must run, never skip
+        run: make check
+      - name: Offline demo
+        run: make demo
+      - name: "Simulated lab (moto): deploy, scan, destroy, verify empty"
+        run: make sim

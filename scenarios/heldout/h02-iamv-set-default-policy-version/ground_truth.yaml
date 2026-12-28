@@ -1,0 +1,13 @@
+id: h02
+title: "IAM Vulnerable privesc2: iam:SetDefaultPolicyVersion (depends on older policy versions, so at best 'possible')"
+path_type: policy_edit
+safe: false
+source: "adapted from BishopFox/iam-vulnerable (MIT) modules/free-resources/privesc-paths/privesc2-SetExistingDefaultPolicyVersion.tf"
+adaptations:
+  - removed aws_iam_access_key (no long-lived keys)
+  - kept only the '-user' variant; the '-role' variant trusts the deployer's ARN, which is outside the scenario
+expected_paths:
+  - nodes: [user:privesc2-SetExistingDefaultPolicyVersion-user, admin]
+    expected_confidence: possible
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:privesc2-SetExistingDefaultPolicyVersion-user}

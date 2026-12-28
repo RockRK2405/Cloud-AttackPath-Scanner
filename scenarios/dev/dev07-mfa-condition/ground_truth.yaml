@@ -1,0 +1,10 @@
+id: dev07
+title: "assume admin role guarded by an MFA condition (expected confidence: possible)"
+path_type: assume_chain
+safe: false
+source: original
+expected_paths:
+  - nodes: [user:dev07-oncall, role:dev07-admin, admin]
+    expected_confidence: possible
+expected_misconfigurations:
+  - {category: IAM_ADMIN_EQUIVALENT, resource: role:dev07-admin}

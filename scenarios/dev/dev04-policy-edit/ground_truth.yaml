@@ -1,0 +1,11 @@
+id: dev04
+title: "IAM policy-edit permission -> admin (inline on self, new version of own managed policy)"
+path_type: policy_edit
+safe: false
+source: original
+expected_paths:
+  - nodes: [user:dev04-developer, admin]
+  - nodes: [user:dev04-intern, role:dev04-maintenance, admin]
+expected_misconfigurations:
+  - {category: IAM_PRIVESC_PERMISSION, resource: user:dev04-developer}
+  - {category: IAM_PRIVESC_PERMISSION, resource: role:dev04-maintenance}

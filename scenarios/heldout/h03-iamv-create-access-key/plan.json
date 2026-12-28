@@ -1,0 +1,889 @@
+{
+ "applyable": true,
+ "complete": true,
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "expressions": {
+     "access_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "default_tags": [
+      {
+       "tags": {
+        "constant_value": {
+         "Environment": "lab",
+         "ManagedBy": "terraform",
+         "Project": "pathbreaker"
+        }
+       }
+      }
+     ],
+     "region": {
+      "constant_value": "us-east-1"
+     },
+     "secret_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "skip_credentials_validation": {
+      "constant_value": true
+     },
+     "skip_metadata_api_check": {
+      "constant_value": true
+     },
+     "skip_region_validation": {
+      "constant_value": true
+     },
+     "skip_requesting_account_id": {
+      "constant_value": true
+     }
+    },
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "name": "aws",
+    "version_constraint": "6.75.0"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_group.privesc-sre-group",
+     "expressions": {
+      "name": {
+       "constant_value": "privesc-sre-group"
+      },
+      "path": {
+       "constant_value": "/"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-group",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_group"
+    },
+    {
+     "address": "aws_iam_group_membership.privesc-sre-group-membership",
+     "expressions": {
+      "group": {
+       "references": [
+        "aws_iam_group.privesc-sre-group.name",
+        "aws_iam_group.privesc-sre-group"
+       ]
+      },
+      "name": {
+       "constant_value": "privesc-sre-group-membership"
+      },
+      "users": {
+       "references": [
+        "aws_iam_user.privesc-sre-user.name",
+        "aws_iam_user.privesc-sre-user"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-group-membership",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_group_membership"
+    },
+    {
+     "address": "aws_iam_group_policy_attachment.privesc-sre-group-attach-policy",
+     "expressions": {
+      "group": {
+       "references": [
+        "aws_iam_group.privesc-sre-group.name",
+        "aws_iam_group.privesc-sre-group"
+       ]
+      },
+      "policy_arn": {
+       "references": [
+        "aws_iam_policy.privesc-sre-admin-policy.arn",
+        "aws_iam_policy.privesc-sre-admin-policy"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-group-attach-policy",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_group_policy_attachment"
+    },
+    {
+     "address": "aws_iam_policy.privesc-sre-admin-policy",
+     "expressions": {
+      "description": {
+       "constant_value": "High priv policy Role used by SREs"
+      },
+      "name": {
+       "constant_value": "privesc-sre-admin-policy"
+      },
+      "path": {
+       "constant_value": "/"
+      },
+      "policy": {}
+     },
+     "mode": "managed",
+     "name": "privesc-sre-admin-policy",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy"
+    },
+    {
+     "address": "aws_iam_policy.privesc4-CreateAccessKey",
+     "expressions": {
+      "description": {
+       "constant_value": "Allows privesc via iam:CreateAccessKey"
+      },
+      "name": {
+       "constant_value": "privesc4-CreateAccessKey"
+      },
+      "path": {
+       "constant_value": "/"
+      },
+      "policy": {}
+     },
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy"
+    },
+    {
+     "address": "aws_iam_role.privesc-sre-role",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "aws_iam_user.privesc-sre-user.arn",
+        "aws_iam_user.privesc-sre-user"
+       ]
+      },
+      "name": {
+       "constant_value": "privesc-sre-role"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-role",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.privesc-sre-role-attach-policy",
+     "expressions": {
+      "policy_arn": {
+       "references": [
+        "aws_iam_policy.privesc-sre-admin-policy.arn",
+        "aws_iam_policy.privesc-sre-admin-policy"
+       ]
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.privesc-sre-role.name",
+        "aws_iam_role.privesc-sre-role"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-role-attach-policy",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy_attachment"
+    },
+    {
+     "address": "aws_iam_user.privesc-sre-user",
+     "expressions": {
+      "name": {
+       "constant_value": "privesc-sre-user"
+      },
+      "path": {
+       "constant_value": "/"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc-sre-user",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user"
+    },
+    {
+     "address": "aws_iam_user.privesc4-CreateAccessKey-user",
+     "expressions": {
+      "name": {
+       "constant_value": "privesc4-CreateAccessKey-user"
+      },
+      "path": {
+       "constant_value": "/"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey-user",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user"
+    },
+    {
+     "address": "aws_iam_user_policy_attachment.privesc4-CreateAccessKey-user-attach-policy",
+     "expressions": {
+      "policy_arn": {
+       "references": [
+        "aws_iam_policy.privesc4-CreateAccessKey.arn",
+        "aws_iam_policy.privesc4-CreateAccessKey"
+       ]
+      },
+      "user": {
+       "references": [
+        "aws_iam_user.privesc4-CreateAccessKey-user.name",
+        "aws_iam_user.privesc4-CreateAccessKey-user"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey-user-attach-policy",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user_policy_attachment"
+    }
+   ]
+  }
+ },
+ "errored": false,
+ "format_version": "1.2",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_group.privesc-sre-group",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-group",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_group",
+     "values": {
+      "name": "privesc-sre-group",
+      "path": "/"
+     }
+    },
+    {
+     "address": "aws_iam_group_membership.privesc-sre-group-membership",
+     "mode": "managed",
+     "name": "privesc-sre-group-membership",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "users": [
+       false
+      ]
+     },
+     "type": "aws_iam_group_membership",
+     "values": {
+      "group": "privesc-sre-group",
+      "name": "privesc-sre-group-membership",
+      "users": [
+       "privesc-sre-user"
+      ]
+     }
+    },
+    {
+     "address": "aws_iam_group_policy_attachment.privesc-sre-group-attach-policy",
+     "identity": {
+      "account_id": null,
+      "group": null,
+      "policy_arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-group-attach-policy",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_group_policy_attachment",
+     "values": {
+      "group": "privesc-sre-group"
+     }
+    },
+    {
+     "address": "aws_iam_policy.privesc-sre-admin-policy",
+     "identity": {
+      "arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-admin-policy",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_policy",
+     "values": {
+      "delay_after_policy_creation_in_ms": null,
+      "description": "High priv policy Role used by SREs",
+      "name": "privesc-sre-admin-policy",
+      "path": "/",
+      "policy": "{\"Statement\":[{\"Action\":[\"iam:*\",\"ec2:*\",\"s3:*\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_policy.privesc4-CreateAccessKey",
+     "identity": {
+      "arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_policy",
+     "values": {
+      "delay_after_policy_creation_in_ms": null,
+      "description": "Allows privesc via iam:CreateAccessKey",
+      "name": "privesc4-CreateAccessKey",
+      "path": "/",
+      "policy": "{\"Statement\":[{\"Action\":\"iam:CreateAccessKey\",\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role.privesc-sre-role",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-role",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "privesc-sre-role",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role_policy_attachment.privesc-sre-role-attach-policy",
+     "identity": {
+      "account_id": null,
+      "policy_arn": null,
+      "role": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-role-attach-policy",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy_attachment",
+     "values": {
+      "role": "privesc-sre-role"
+     }
+    },
+    {
+     "address": "aws_iam_user.privesc-sre-user",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc-sre-user",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_user",
+     "values": {
+      "force_destroy": false,
+      "name": "privesc-sre-user",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_user.privesc4-CreateAccessKey-user",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey-user",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_user",
+     "values": {
+      "force_destroy": false,
+      "name": "privesc4-CreateAccessKey-user",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_user_policy_attachment.privesc4-CreateAccessKey-user-attach-policy",
+     "identity": {
+      "account_id": null,
+      "policy_arn": null,
+      "user": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc4-CreateAccessKey-user-attach-policy",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_user_policy_attachment",
+     "values": {
+      "user": "privesc4-CreateAccessKey-user"
+     }
+    }
+   ]
+  }
+ },
+ "relevant_attributes": [
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_group.privesc-sre-group"
+  },
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_user.privesc-sre-user"
+  },
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_policy.privesc-sre-admin-policy"
+  },
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_policy.privesc4-CreateAccessKey"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_role.privesc-sre-role"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_user.privesc-sre-user"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_user.privesc4-CreateAccessKey-user"
+  }
+ ],
+ "resource_changes": [
+  {
+   "address": "aws_iam_group.privesc-sre-group",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "privesc-sre-group",
+     "path": "/"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-group",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_group"
+  },
+  {
+   "address": "aws_iam_group_membership.privesc-sre-group-membership",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "group": "privesc-sre-group",
+     "name": "privesc-sre-group-membership",
+     "users": [
+      "privesc-sre-user"
+     ]
+    },
+    "after_sensitive": {
+     "users": [
+      false
+     ]
+    },
+    "after_unknown": {
+     "id": true,
+     "users": [
+      false
+     ]
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-group-membership",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_group_membership"
+  },
+  {
+   "address": "aws_iam_group_policy_attachment.privesc-sre-group-attach-policy",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "group": "privesc-sre-group"
+    },
+    "after_identity": {
+     "account_id": null,
+     "group": null,
+     "policy_arn": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "policy_arn": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-group-attach-policy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_group_policy_attachment"
+  },
+  {
+   "address": "aws_iam_policy.privesc-sre-admin-policy",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "delay_after_policy_creation_in_ms": null,
+     "description": "High priv policy Role used by SREs",
+     "name": "privesc-sre-admin-policy",
+     "path": "/",
+     "policy": "{\"Statement\":[{\"Action\":[\"iam:*\",\"ec2:*\",\"s3:*\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "arn": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "attachment_count": true,
+     "id": true,
+     "name_prefix": true,
+     "policy_id": true,
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-admin-policy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_policy"
+  },
+  {
+   "address": "aws_iam_policy.privesc4-CreateAccessKey",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "delay_after_policy_creation_in_ms": null,
+     "description": "Allows privesc via iam:CreateAccessKey",
+     "name": "privesc4-CreateAccessKey",
+     "path": "/",
+     "policy": "{\"Statement\":[{\"Action\":\"iam:CreateAccessKey\",\"Effect\":\"Allow\",\"Resource\":\"*\"}],\"Version\":\"2012-10-17\"}",
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "arn": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "attachment_count": true,
+     "id": true,
+     "name_prefix": true,
+     "policy_id": true,
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc4-CreateAccessKey",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_policy"
+  },
+  {
+   "address": "aws_iam_role.privesc-sre-role",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "privesc-sre-role",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "assume_role_policy": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-role",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role_policy_attachment.privesc-sre-role-attach-policy",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "role": "privesc-sre-role"
+    },
+    "after_identity": {
+     "account_id": null,
+     "policy_arn": null,
+     "role": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "policy_arn": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-role-attach-policy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy_attachment"
+  },
+  {
+   "address": "aws_iam_user.privesc-sre-user",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "force_destroy": false,
+     "name": "privesc-sre-user",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc-sre-user",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user"
+  },
+  {
+   "address": "aws_iam_user.privesc4-CreateAccessKey-user",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "force_destroy": false,
+     "name": "privesc4-CreateAccessKey-user",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc4-CreateAccessKey-user",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user"
+  },
+  {
+   "address": "aws_iam_user_policy_attachment.privesc4-CreateAccessKey-user-attach-policy",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "user": "privesc4-CreateAccessKey-user"
+    },
+    "after_identity": {
+     "account_id": null,
+     "policy_arn": null,
+     "user": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "policy_arn": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc4-CreateAccessKey-user-attach-policy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user_policy_attachment"
+  }
+ ],
+ "terraform_version": "1.17.3"
+}

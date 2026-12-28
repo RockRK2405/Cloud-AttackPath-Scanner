@@ -1,0 +1,71 @@
+# Attack-path check for Terraform pull requests.
+#
+# Runs on `pull_request` (not `pull_request_target`): forked PRs get a read-only token and no
+# secrets. No AWS credentials exist in this workflow at all: plans use placeholder credentials and
+# never contact AWS. Terraform runs on PR code with a provider lock (only hashicorp/aws from a
+# checksum-verified local mirror), so a PR cannot pull in providers that execute programs.
+# The comment is posted by pr-comment.yml, which never checks out PR code.
+name: pr-check
+on:
+  pull_request:
+    paths: ["infra/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  attack-paths:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: head
+      - name: Checkout base
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - name: Is PathBreaker on the base branch yet?
+        id: base
+        run: |
+          if [ -f base/Makefile ] && [ -f base/src/pathbreaker/cli.py ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            # Only before PathBreaker's first merge. The checker must come from the base branch,
+            # never from the PR, so there is nothing trustworthy to run: skip, and say so.
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            mkdir -p pr-check
+            printf '%s\n\n%s\n' '<!-- pathbreaker-pr-check -->' \
+              '**PathBreaker:** not run. The base branch does not contain PathBreaker yet, and the checker is only ever taken from the base branch. It will run on PRs after this one is merged.' \
+              > pr-check/pr-comment.md
+            echo "::notice::PathBreaker is not on the base branch yet; attack-path check skipped"
+          fi
+      - uses: astral-sh/setup-uv@v6
+        if: steps.base.outputs.ready == 'true'
+      - name: Install PathBreaker from the base branch (PR code cannot change the checker)
+        if: steps.base.outputs.ready == 'true'
+        working-directory: base
+        run: make setup && make tools
+      - name: Plan base and head, diff
+        if: steps.base.outputs.ready == 'true'
+        id: diff
+        working-directory: base
+        run: |
+          set +e
+          .venv/bin/pathbreaker diff ../base/infra ../head/infra --out ../pr-check
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+      - name: Save PR number for the comment workflow
+        run: echo "${{ github.event.pull_request.number }}" > pr-check/pr-number.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pathbreaker-pr-check
+          path: pr-check/
+          retention-days: 14
+      - name: Fail on new high-risk paths only
+        if: steps.base.outputs.ready == 'true' && steps.diff.outputs.exit != '0'
+        run: |
+          cat pr-check/pr-comment.md
+          exit 1

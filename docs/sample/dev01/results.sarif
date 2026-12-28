@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "PathBreaker",
+     "version": "0.1.0",
+     "informationUri": "https://github.com/rockrk2405/cloud-attackpath-scanner",
+     "rules": [
+      {
+       "id": "PB-PATH",
+       "name": "AttackPath",
+       "shortDescription": {
+        "text": "Attack path to a sensitive target"
+       },
+       "helpUri": "https://github.com/rockrk2405/cloud-attackpath-scanner/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+       "id": "PB-INSTANCE_PUBLIC_IP",
+       "name": "INSTANCE_PUBLIC_IP",
+       "shortDescription": {
+        "text": "Instance has a public IPv4 address"
+       }
+      },
+      {
+       "id": "PB-SG_OPEN_TO_INTERNET",
+       "name": "SG_OPEN_TO_INTERNET",
+       "shortDescription": {
+        "text": "Security group allows inbound traffic from 0.0.0.0/0 or ::/0"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "PB-PATH",
+     "level": "error",
+     "message": {
+      "text": "Attack path (score 81.0, confirmed): internet \u2192 ec2:dev01-web \u2192 role:dev01-web-role \u2192 s3:pb-dev01-customer-data \u2192 data:s3:pb-dev01-customer-data"
+     },
+     "locations": [
+      {
+       "logicalLocations": [
+        {
+         "name": "ec2:dev01-web",
+         "kind": "resource"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "pathbreakerPath/v1": "42621cd5e3bc"
+     },
+     "properties": {
+      "score": {
+       "exposure": 1.0,
+       "impact": 1.0,
+       "confidence": 1.0,
+       "length": 0.81,
+       "score": 81.0,
+       "band": "high",
+       "hops": 3,
+       "possible_edges": 0,
+       "entry_kind": "internet",
+       "target_kind": "restricted"
+      },
+      "nodes": [
+       "internet",
+       "ec2:dev01-web",
+       "role:dev01-web-role",
+       "s3:pb-dev01-customer-data",
+       "data:s3:pb-dev01-customer-data"
+      ],
+      "fix_keys": [
+       "deny|role:dev01-web-role|s3:GetObject|arn:aws:s3:::pb-dev01-customer-data/*",
+       "detach-profile|ec2:dev01-web",
+       "ec2-public-ip|ec2:dev01-web",
+       "route-igw|dev01-public-rt",
+       "sg-ingress|sg:dev01-web-sg|0.0.0.0/0|tcp/443"
+      ]
+     }
+    },
+    {
+     "ruleId": "PB-SG_OPEN_TO_INTERNET",
+     "level": "warning",
+     "message": {
+      "text": "Security group allows inbound traffic from 0.0.0.0/0 or ::/0: sg:dev01-web-sg (tcp/443-443 from 0.0.0.0/0)"
+     },
+     "locations": [
+      {
+       "logicalLocations": [
+        {
+         "name": "sg:dev01-web-sg",
+         "kind": "resource"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "ruleId": "PB-INSTANCE_PUBLIC_IP",
+     "level": "warning",
+     "message": {
+      "text": "Instance has a public IPv4 address: ec2:dev01-web (instance dev01-web has a public IPv4 address)"
+     },
+     "locations": [
+      {
+       "logicalLocations": [
+        {
+         "name": "ec2:dev01-web",
+         "kind": "resource"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

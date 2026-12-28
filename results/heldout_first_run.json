@@ -1,0 +1,423 @@
+{
+ "heldout/h01-iamv-create-policy-version": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc1-CreateNewPolicyVersion-user",
+     "admin"
+    ],
+    "score": 60.0
+   }
+  ],
+  "seconds_median_of_5": 0.0003
+ },
+ "heldout/h02-iamv-set-default-policy-version": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 1,
+   "confidence_labelled": 1,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "possible",
+    "nodes": [
+     "user:privesc2-SetExistingDefaultPolicyVersion-user",
+     "admin"
+    ],
+    "score": 42.0
+   }
+  ],
+  "seconds_median_of_5": 0.0002
+ },
+ "heldout/h03-iamv-create-access-key": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 3
+  },
+  "not_assessed": 1,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 4
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc-sre-user",
+     "admin"
+    ],
+    "score": 60.0
+   },
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc-sre-user",
+     "role:privesc-sre-role",
+     "admin"
+    ],
+    "score": 54.0
+   },
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc4-CreateAccessKey-user",
+     "user:privesc-sre-user",
+     "admin"
+    ],
+    "score": 54.0
+   },
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc4-CreateAccessKey-user",
+     "user:privesc-sre-user",
+     "role:privesc-sre-role",
+     "admin"
+    ],
+    "score": 48.6
+   }
+  ],
+  "seconds_median_of_5": 0.0011
+ },
+ "heldout/h04-iamv-attach-user-policy": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc7-AttachUserPolicy-user",
+     "admin"
+    ],
+    "score": 60.0
+   }
+  ],
+  "seconds_median_of_5": 0.0003
+ },
+ "heldout/h05-iamv-attach-group-policy": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc8-AttachGroupPolicy-user",
+     "admin"
+    ],
+    "score": 60.0
+   }
+  ],
+  "seconds_median_of_5": 0.0003
+ },
+ "heldout/h06-iamv-add-user-to-group": {
+  "findings": {
+   "false_positives": [],
+   "fn": 1,
+   "fp": 0,
+   "missed": [
+    [
+     "IAM_PRIVESC_PERMISSION",
+     "user:privesc13-AddUserToGroup-user"
+    ]
+   ],
+   "precision": 1.0,
+   "recall": 0.5,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 1,
+   "fp": 0,
+   "missed": [
+    [
+     "user:privesc13-AddUserToGroup-user",
+     "admin"
+    ]
+   ],
+   "precision": 1.0,
+   "recall": 0.5,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc8-AttachGroupPolicy-user",
+     "admin"
+    ],
+    "score": 60.0
+   }
+  ],
+  "seconds_median_of_5": 0.0005
+ },
+ "heldout/h07-iamv-update-assume-role-policy": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 2
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc14-UpdatingAssumeRolePolicy-user",
+     "role:privesc-high-priv-service-role",
+     "admin"
+    ],
+    "score": 54.0
+   }
+  ],
+  "seconds_median_of_5": 0.0005
+ },
+ "heldout/h08-iamv-passrole-lambda": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 2
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+     "role:privesc-high-priv-service-role",
+     "admin"
+    ],
+    "score": 54.0
+   }
+  ],
+  "seconds_median_of_5": 0.0006
+ },
+ "heldout/h09-iamv-passrole-ec2": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 2
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "confirmed",
+    "nodes": [
+     "user:privesc3-CreateEC2WithExistingInstanceProfile-user",
+     "role:privesc-high-priv-service-role",
+     "admin"
+    ],
+    "score": 54.0
+   }
+  ],
+  "seconds_median_of_5": 0.0006
+ },
+ "heldout/h10-iamv-assume-role-chain": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 3,
+  "paths": {
+   "confidence_agree": 0,
+   "confidence_labelled": 0,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "possible",
+    "nodes": [
+     "user:privesc-AssumeRole-start-user",
+     "role:privesc-AssumeRole-starting-role",
+     "role:privesc-AssumeRole-intermediate-role",
+     "role:privesc-AssumeRole-ending-role",
+     "admin"
+    ],
+    "score": 15.0
+   }
+  ],
+  "seconds_median_of_5": 0.0006
+ },
+ "heldout/h11-cloudgoat-cloud-breach-s3": {
+  "findings": {
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "not_assessed": 0,
+  "paths": {
+   "confidence_agree": 1,
+   "confidence_labelled": 1,
+   "false_positives": [],
+   "fn": 0,
+   "fp": 0,
+   "missed": [],
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 1
+  },
+  "reported_paths": [
+   {
+    "confidence": "possible",
+    "nodes": [
+     "internet",
+     "ec2:ec2-vulnerable-proxy-server-h11",
+     "role:cg-banking-WAF-Role-h11",
+     "s3:cg-cardholder-data-bucket-h11",
+     "data:s3:cg-cardholder-data-bucket-h11"
+    ],
+    "score": 56.7
+   }
+  ],
+  "seconds_median_of_5": 0.0008
+ }
+}
