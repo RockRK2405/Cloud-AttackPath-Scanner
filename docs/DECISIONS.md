@@ -55,7 +55,8 @@ Direct over-broad access is still reported as a finding.
 ### D-009 Fix selection: exact when small, greedy otherwise
 **Chose:** brute force over `C(n,k) ≤ 200 000` combinations, else greedy max-coverage.
 **Alternative:** an ILP solver (PuLP/OR-Tools). **Why:** no extra dependency; lab sizes are always
-in the exact range; the greedy fallback has a known `1 − 1/e` bound; the output says which was used.
+in the exact range; the greedy fallback has a known `1 − 1/e` bound when single fixes break paths
+(see D-021 for multi-fix paths); the output says which was used.
 
 ### D-010 Fixes as override files and explicit denies
 **Chose:** write `pathbreaker_fix*.tf` and `*_override.tf` files; IAM fixes are explicit-deny inline
@@ -129,3 +130,10 @@ had no proof candidate).
 ### D-020 Evaluation: held-out first run is frozen
 `eval/run_eval.py` writes `results/heldout_first_run.json` once and never overwrites it, so later
 changes cannot quietly erase the first held-out result. Ground truth is never edited to match.
+
+### D-021 A path can need several fixes together
+**Found during evaluation (held-out h03):** a user with three independent ways to admin had no
+single fix, so the selector, which only counted single-fix breaks, reported 32% for top 1, 3 and
+5 alike. **Chose:** a fix set breaks a path if some hop has every alternative edge removed; exact
+search and greedy both use this. **Trade-off:** greedy loses its `1 − 1/e` guarantee for multi-fix
+paths, so it is labelled only "approximate".

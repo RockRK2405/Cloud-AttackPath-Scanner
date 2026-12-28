@@ -111,6 +111,21 @@ def test_unknown_subnet_is_possible() -> None:
     assert instance_exposure(inv, inv.instances[0]).result is Tri.MAYBE
 
 
+def _unknown_sgs(**kw: object) -> Tri:
+    inv = inventory(**network(**kw))  # type: ignore[arg-type]
+    inst = inv.instances[0]
+    inst.security_group_ids, inst.security_groups_unknown = [], True
+    return instance_exposure(inv, inst).result
+
+
+def test_unknown_security_groups_are_possible() -> None:
+    assert _unknown_sgs() is Tri.MAYBE
+
+
+def test_unknown_security_groups_still_blocked_by_nacl() -> None:
+    assert _unknown_sgs(nacl=[nacl_entry(100, "deny"), nacl_entry(100, "allow", egress=True)]) is Tri.NO
+
+
 def test_cidr_helpers() -> None:
     assert is_public_cidr("0.0.0.0/0") and is_public_cidr("8.8.8.8/32")
     assert not is_public_cidr("10.1.0.0/16") and not is_public_cidr("192.168.1.0/24")

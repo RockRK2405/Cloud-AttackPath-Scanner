@@ -99,6 +99,46 @@ def test_fix_plan_breaks_paths_and_reports_method() -> None:
     assert a.graph.fixes[plan.keys[0]].template is not None  # templated fixes win ties
 
 
+class _E:
+    def __init__(self, fix_keys: list[str]) -> None:
+        self.fix_keys = fix_keys
+
+
+class _MultiPath:
+    """A path whose hops are given as lists of alternative edges (each a list of fix keys)."""
+
+    def __init__(self, pid: str, hops: list[list[list[str]]]) -> None:
+        self.id = pid
+        self.alternatives = [[_E(keys) for keys in hop] for hop in hops]
+        self.score = score_path("internet", "restricted", 1, 0)
+
+
+def test_path_needing_two_fixes_is_broken_only_by_both() -> None:
+    # one hop with two independent edges: either fix alone leaves the other edge
+    ps = [_MultiPath("p", [[["a"], ["b"]]])]
+    cands = {k: FixCandidate(k, "", "", None, {}, "") for k in "ab"}
+    one = fixmod.select_fixes(ps, cands, 1)  # type: ignore[arg-type]
+    two = fixmod.select_fixes(ps, cands, 2)  # type: ignore[arg-type]
+    assert one.broken_paths == [] and one.pct_score == 0.0
+    assert two.broken_paths == ["p"] and sorted(two.keys) == ["a", "b"] and two.method == "optimal"
+
+
+def test_unfixable_hop_is_never_counted_as_broken() -> None:
+    ps = [_MultiPath("p", [[["a"], []]])]  # the second edge has no fix
+    cands = {"a": FixCandidate("a", "", "", None, {}, "")}
+    plan = fixmod.select_fixes(ps, cands, 3)  # type: ignore[arg-type]
+    assert plan.broken_paths == [] and plan.keys == []
+
+
+def test_greedy_makes_progress_on_multi_fix_paths(monkeypatch: object) -> None:
+    ps = [_MultiPath(f"p{i}", [[["a"], ["b"], ["c"]]]) for i in range(3)]
+    cands = {k: FixCandidate(k, "", "", None, {}, "") for k in "abcdef"}
+    monkeypatch.setattr(fixmod, "EXACT_LIMIT", 0)  # type: ignore[attr-defined]
+    plan = fixmod.select_fixes(ps, cands, 3)  # type: ignore[arg-type]
+    assert plan.method.startswith("approximate") and sorted(plan.keys) == ["a", "b", "c"]
+    assert plan.pct_score == 100.0
+
+
 def _synthetic(n_paths: int, keys_per_path: int) -> tuple[list[object], dict[str, FixCandidate]]:
     from dataclasses import dataclass
 
@@ -110,6 +150,10 @@ def _synthetic(n_paths: int, keys_per_path: int) -> tuple[list[object], dict[str
 
         def fix_keys(self) -> set[str]:
             return self.keys
+
+        @property
+        def alternatives(self) -> list[list[object]]:  # one single-edge hop per key: any key breaks it
+            return [[_E([k])] for k in sorted(self.keys)]
 
     out = []
     for i in range(n_paths):

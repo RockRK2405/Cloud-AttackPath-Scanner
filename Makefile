@@ -17,6 +17,7 @@ lint:
 
 type:
 	.venv/bin/mypy
+	.venv/bin/mypy eval
 
 test:
 	.venv/bin/pytest

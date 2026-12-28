@@ -201,7 +201,7 @@ def instance_exposure(inv: Inventory, inst: Instance) -> Exposure:
         return Exposure(Tri.NO, evidence=ev)
 
     # 3. security groups: collect (attacker cidr, proto, lo, hi, base tri)
-    candidates: list[tuple[str, str, int, int, Tri, str, SgRule]] = []
+    candidates: list[tuple[str, str, int, int, Tri, str, SgRule | None]] = []
     sg_result = Tri.NO
     if inst.security_groups_unknown:
         sg_result = Tri.MAYBE
@@ -231,6 +231,10 @@ def instance_exposure(inv: Inventory, inst: Instance) -> Exposure:
     if not candidates and sg_result is Tri.NO:
         ev.append("no security group allows inbound traffic from a public address range")
         return Exposure(Tri.NO, evidence=ev)
+    if sg_result is Tri.MAYBE:
+        # Unknown security group rules might admit anything from anywhere. Still run that through
+        # the network ACL: an ACL that blocks the internet blocks it whatever the SG says.
+        candidates.append(("0.0.0.0/0", "-1", 0, 65535, Tri.MAYBE, "(unknown rules)", None))
 
     # 4. NACL
     nacl = _nacl_for(inv, subnet.id, subnet.vpc_id) if subnet else None
@@ -249,10 +253,10 @@ def instance_exposure(inv: Inventory, inst: Instance) -> Exposure:
         nacl_entries = nacl.entries
         nacl_label = f"network ACL {nacl.id}"
 
-    best = Tri.MAYBE if sg_result is Tri.MAYBE else Tri.NO
+    best = Tri.NO
     open_ports: list[str] = []
     open_rules: list[tuple[str, SgRule]] = []
-    for cidr, proto, lo, hi, base, sg_name, rule in candidates:
+    for cidr, proto, lo, hi, base, sg_name, cand_rule in candidates:
         attacker = cidr  # the attacker is somewhere inside the range the SG admits
         rule_best = Tri.NO
         if nacl_entries is None:
@@ -287,7 +291,10 @@ def instance_exposure(inv: Inventory, inst: Instance) -> Exposure:
             continue
         best = best | verdict
         open_ports += seg_ports
-        open_rules.append((sg_name, rule))
+        if cand_rule is None:
+            ev.append(f"{nacl_label} would admit traffic that unknown security group rules might allow")
+            continue
+        open_rules.append((sg_name, cand_rule))
         where = "anywhere" if cidr in ("0.0.0.0/0", "::/0") else cidr
         ev.append(f"security group {sg_name} allows {_fmt(proto, lo, hi)} from {where}")
         fixes.append(f"sg-ingress|sg:{sg_name}|{cidr}|{_fmt(proto, lo, hi)}")

@@ -124,15 +124,18 @@ The report always shows the four factors, not just the total. Details and worked
 
 ## Fix selection
 
-Each edge lists fix keys; applying any one of them removes the edge, and removing any edge breaks
-every path through it. Choosing *k* fixes that break the largest total score of high-risk paths
-is the **maximum coverage problem** (NP-hard).
+Each edge lists fix keys; applying any one of them removes the edge. Between two nodes there can
+be several alternative edges (e.g. a user can reach admin by `PutUserPolicy` *or* by
+`AttachUserPolicy`), so a set of fixes breaks a path when, for some hop, every alternative edge
+is removed by at least one chosen fix. Choosing *k* fixes that break the largest total score of
+high-risk paths generalises the **maximum coverage problem** (NP-hard).
 
 * If the number of combinations `C(n, k)` is at most 200 000, PathBreaker checks every
   combination and the result is **optimal**.
-* Otherwise it uses the greedy algorithm (pick the fix that breaks the most remaining score),
-  which is guaranteed to reach at least `1 − 1/e ≈ 63%` of the optimum, and the output is labelled
-  **approximate**.
+* Otherwise it uses greedy selection (pick the fix that breaks the most remaining score; ties
+  broken by progress on hops that need several fixes), labelled **approximate**. When every path
+  can be broken by a single fix this is plain max-coverage and greedy reaches at least
+  `1 − 1/e ≈ 63%` of the optimum; when paths need several fixes there is no such guarantee.
 * Choke points are fix keys and nodes ranked by how much high-risk score passes through them.
 
 ## PR check

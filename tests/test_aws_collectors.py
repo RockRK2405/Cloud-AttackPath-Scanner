@@ -221,3 +221,29 @@ def test_unreadable_acl_and_block_are_unknown(aws: None, monkeypatch: pytest.Mon
     monkeypatch.setattr(ReadOnlyClient, "__getattr__", deny)
     b = Collector(AccountGuard()).run().buckets[0]
     assert b.acl_public_read is None and b.public_access_block_unknown is True
+
+
+def test_permissions_boundary_is_collected_and_applied(aws: None) -> None:
+    iam = boto3.client("iam")
+    boundary = iam.create_policy(
+        PolicyName="s3-only",
+        PolicyDocument=json.dumps(
+            {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "*"}]}
+        ),
+    )["Policy"]["Arn"]
+    trust = {
+        "Version": "2012-10-17",
+        "Statement": [{"Effect": "Allow", "Principal": {"Service": "ec2.amazonaws.com"}, "Action": "sts:AssumeRole"}],
+    }
+    admin = {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}
+    for name, pb in (("bounded", boundary), ("unbounded", None)):
+        kw = {"PermissionsBoundary": pb} if pb else {}
+        iam.create_role(RoleName=name, AssumeRolePolicyDocument=json.dumps(trust), **kw)
+        iam.put_role_policy(RoleName=name, PolicyName="all", PolicyDocument=json.dumps(admin))
+    inv, _ = collect(AccountGuard())
+    roles = {r.name: r for r in inv.roles}
+    assert roles["bounded"].boundary is not None and roles["bounded"].boundary.document is not None
+    assert roles["unbounded"].boundary is None
+    found = analyse(inv).to_dict()["findings"]
+    admin_findings = {f["resource"] for f in found if f["category"] == "IAM_ADMIN_EQUIVALENT"}
+    assert "role:unbounded" in admin_findings and "role:bounded" not in admin_findings

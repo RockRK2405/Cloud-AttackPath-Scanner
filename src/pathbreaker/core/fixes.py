@@ -1,13 +1,17 @@
 """Choke points and fix selection.
 
 Problem: choose at most *k* fix candidates so that the total score of the high-risk paths they
-break is as large as possible. A fix breaks a path if it removes every alternative edge of one
-hop (see :meth:`AttackPath.fix_keys`). This is the maximum-coverage problem (NP-hard).
+break is as large as possible. A set of fixes breaks a path if, for some hop, every alternative
+edge of that hop is removed by at least one chosen fix. Often one fix is enough (see
+:meth:`AttackPath.fix_keys`); a principal with several independent ways to the next node needs
+several fixes together. This generalises maximum coverage (NP-hard).
 
 Algorithm:
 * if ``C(n, k) ≤ EXACT_LIMIT`` every combination is checked → **optimal**;
-* otherwise greedy: repeatedly take the fix that breaks the most remaining score. Greedy
-  max-coverage is guaranteed to reach ≥ (1 − 1/e) ≈ 63 % of the optimum → **approximate**.
+* otherwise greedy: repeatedly take the fix that breaks the most remaining score, ties broken by
+  progress on paths that need several fixes → **approximate**. When every path can be broken by
+  a single fix this is plain max-coverage and greedy reaches ≥ (1 − 1/e) ≈ 63 % of the optimum;
+  with multi-fix paths there is no such bound, so the report only says "approximate".
 
 Ties are broken in favour of fixes that have a Terraform template, then by key, so results are
 deterministic.
@@ -95,16 +99,25 @@ def node_choke_points(paths: list[AttackPath], band: str = "high") -> list[dict[
 def select_fixes(paths: list[AttackPath], candidates: dict[str, FixCandidate], k: int, band: str = "high") -> FixPlan:
     high = [p for p in paths if p.score.band == band]
     total = sum(p.score.score for p in high)
-    covers: dict[str, set[int]] = {}
-    for i, p in enumerate(high):
-        for key in p.fix_keys():
-            covers.setdefault(key, set()).add(i)
-    keys = sorted(covers, key=lambda c: (candidates[c].template is None if c in candidates else True, c))
     weights = [p.score.score for p in high]
+    # For each path: its hops; for each hop: the fix-key set of every alternative edge. A hop with
+    # an edge that no fix removes can never be broken, so it is left out.
+    hops: list[list[list[frozenset[str]]]] = [
+        [alts for alts in ([frozenset(e.fix_keys) for e in hop] for hop in p.alternatives) if all(alts)] for p in high
+    ]
+    keys = sorted(
+        {key for path_hops in hops for alts in path_hops for edge in alts for key in edge},
+        key=lambda c: (candidates[c].template is None if c in candidates else True, c),
+    )
 
-    def value(combo: tuple[str, ...]) -> tuple[float, int]:
-        hit: set[int] = set().union(*(covers[c] for c in combo)) if combo else set()
-        return sum(weights[i] for i in hit), sum(1 for c in combo if c in candidates and candidates[c].template)
+    def templated(combo: list[str] | tuple[str, ...]) -> int:
+        return sum(1 for c in combo if c in candidates and candidates[c].template)
+
+    def broken(chosen: set[str] | frozenset[str]) -> set[int]:
+        return {i for i, path_hops in enumerate(hops) if any(all(edge & chosen for edge in alts) for alts in path_hops)}
+
+    def score(idx: set[int]) -> float:
+        return sum(weights[i] for i in idx)
 
     kk = min(k, len(keys))
     if kk == 0:
@@ -113,31 +126,36 @@ def select_fixes(paths: list[AttackPath], candidates: dict[str, FixCandidate], k
         best: tuple[str, ...] = ()
         best_v = (-1.0, -1)
         for combo in itertools.combinations(keys, kk):
-            v = value(combo)
+            v = (score(broken(frozenset(combo))), templated(combo))
             if v > best_v:
                 best, best_v = combo, v
         chosen = list(best)
         method = "optimal"
     else:
         chosen = []
-        covered: set[int] = set()
         for _ in range(kk):
+            done = broken(set(chosen))
 
-            def gain(c: str, done: frozenset[int] = frozenset(covered)) -> tuple[float, bool]:
-                return (sum(weights[i] for i in covers[c] - done), bool(c in candidates and candidates[c].template))
+            def gain(c: str, done: frozenset[int] = frozenset(done)) -> tuple[float, float, int]:
+                trial = {*chosen, c}
+                newly = score(broken(trial) - done)
+                # progress towards paths that need several fixes: share of a hop's edges removed
+                progress = sum(
+                    weights[i] * max(sum(1 for edge in alts if edge & trial) / len(alts) for alts in hops[i])
+                    for i in range(len(hops))
+                    if i not in done and hops[i]
+                )
+                return (newly, progress, templated([c]))
 
             c = max((c for c in keys if c not in chosen), key=gain)
-            if gain(c)[0] <= 0:
+            if gain(c)[:2] == (0.0, 0.0):
                 break
             chosen.append(c)
-            covered |= covers[c]
-        method = "approximate (greedy, >= 63% of optimal)"
-    # Drop fixes that add nothing (k larger than needed) so the plan stays minimal.
-    useful: list[str] = []
-    covered = set()
-    for c in sorted(chosen, key=lambda c: -sum(weights[i] for i in covers[c])):
-        if covers[c] - covered:
-            useful.append(c)
-            covered |= covers[c]
-    broken = sorted(high[i].id for i in covered)
-    return FixPlan(k, useful, method, broken, sum(weights[i] for i in covered), total, len(high))
+        method = "approximate (greedy)"
+    # Drop fixes that add nothing, so the plan stays minimal.
+    target = broken(set(chosen))
+    for c in sorted(chosen, key=lambda c: (templated([c]), c)):
+        if broken(set(chosen) - {c}) >= target:
+            chosen.remove(c)
+    useful = sorted(chosen, key=lambda c: (-score(broken({c})), c))
+    return FixPlan(k, useful, method, sorted(high[i].id for i in target), score(target), total, len(high))
