@@ -1,0 +1,750 @@
+{
+ "applyable": true,
+ "complete": true,
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "expressions": {
+     "access_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "default_tags": [
+      {
+       "tags": {
+        "constant_value": {
+         "Environment": "lab",
+         "ManagedBy": "terraform",
+         "Project": "pathbreaker"
+        }
+       }
+      }
+     ],
+     "region": {
+      "constant_value": "us-east-1"
+     },
+     "secret_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "skip_credentials_validation": {
+      "constant_value": true
+     },
+     "skip_metadata_api_check": {
+      "constant_value": true
+     },
+     "skip_region_validation": {
+      "constant_value": true
+     },
+     "skip_requesting_account_id": {
+      "constant_value": true
+     }
+    },
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "name": "aws",
+    "version_constraint": "6.75.0"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.breakglass",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "name": {
+       "constant_value": "dev03-breakglass"
+      }
+     },
+     "mode": "managed",
+     "name": "breakglass",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role.ops",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "name": {
+       "constant_value": "dev03-ops"
+      }
+     },
+     "mode": "managed",
+     "name": "ops",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role.support",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "name": {
+       "constant_value": "dev03-support"
+      }
+     },
+     "mode": "managed",
+     "name": "support",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role_policy.breakglass",
+     "expressions": {
+      "name": {
+       "constant_value": "everything"
+      },
+      "policy": {},
+      "role": {
+       "references": [
+        "aws_iam_role.breakglass.id",
+        "aws_iam_role.breakglass"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "breakglass",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy"
+    },
+    {
+     "address": "aws_iam_role_policy.ops",
+     "expressions": {
+      "name": {
+       "constant_value": "assume-breakglass"
+      },
+      "policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.ops.id",
+        "aws_iam_role.ops"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "ops",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy"
+    },
+    {
+     "address": "aws_iam_role_policy.support",
+     "expressions": {
+      "name": {
+       "constant_value": "assume-ops"
+      },
+      "policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.support.id",
+        "aws_iam_role.support"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "support",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy"
+    },
+    {
+     "address": "aws_iam_user.analyst",
+     "expressions": {
+      "name": {
+       "constant_value": "dev03-analyst"
+      }
+     },
+     "mode": "managed",
+     "name": "analyst",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user"
+    },
+    {
+     "address": "aws_iam_user_policy.analyst",
+     "expressions": {
+      "name": {
+       "constant_value": "assume-support"
+      },
+      "policy": {
+       "references": [
+        "local.account_id"
+       ]
+      },
+      "user": {
+       "references": [
+        "aws_iam_user.analyst.name",
+        "aws_iam_user.analyst"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "analyst",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user_policy"
+    }
+   ]
+  }
+ },
+ "errored": false,
+ "format_version": "1.2",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.breakglass",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "breakglass",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/dev03-ops\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "dev03-breakglass",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role.ops",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "ops",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/dev03-support\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "dev03-ops",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role.support",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "support",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:user/dev03-analyst\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "dev03-support",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.breakglass",
+     "identity": {
+      "account_id": null,
+      "name": null,
+      "role": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "breakglass",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy",
+     "values": {
+      "name": "everything",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Resource\":\"*\"}]}"
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.ops",
+     "identity": {
+      "account_id": null,
+      "name": null,
+      "role": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "ops",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy",
+     "values": {
+      "name": "assume-breakglass",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-breakglass\"}]}"
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.support",
+     "identity": {
+      "account_id": null,
+      "name": null,
+      "role": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "support",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy",
+     "values": {
+      "name": "assume-ops",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-ops\"}]}"
+     }
+    },
+    {
+     "address": "aws_iam_user.analyst",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "analyst",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_user",
+     "values": {
+      "force_destroy": false,
+      "name": "dev03-analyst",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_user_policy.analyst",
+     "identity": {
+      "account_id": null,
+      "name": null,
+      "user": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "analyst",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_user_policy",
+     "values": {
+      "name": "assume-support",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-support\"}]}",
+      "user": "dev03-analyst"
+     }
+    }
+   ]
+  }
+ },
+ "relevant_attributes": [
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_iam_role.breakglass"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_iam_role.support"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_iam_role.ops"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_user.analyst"
+  }
+ ],
+ "resource_changes": [
+  {
+   "address": "aws_iam_role.breakglass",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/dev03-ops\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "dev03-breakglass",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "breakglass",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role.ops",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:role/dev03-support\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "dev03-ops",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "ops",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role.support",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:user/dev03-analyst\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "dev03-support",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "support",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role_policy.breakglass",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "everything",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Resource\":\"*\"}]}"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "role": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "breakglass",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy"
+  },
+  {
+   "address": "aws_iam_role_policy.ops",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "assume-breakglass",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-breakglass\"}]}"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "role": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "ops",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy"
+  },
+  {
+   "address": "aws_iam_role_policy.support",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "assume-ops",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-ops\"}]}"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "role": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "support",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy"
+  },
+  {
+   "address": "aws_iam_user.analyst",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "force_destroy": false,
+     "name": "dev03-analyst",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "analyst",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user"
+  },
+  {
+   "address": "aws_iam_user_policy.analyst",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "assume-support",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::123456789012:role/dev03-support\"}]}",
+     "user": "dev03-analyst"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "user": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "analyst",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user_policy"
+  }
+ ],
+ "terraform_version": "1.17.3"
+}

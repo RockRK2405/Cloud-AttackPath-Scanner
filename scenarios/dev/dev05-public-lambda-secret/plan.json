@@ -1,0 +1,736 @@
+{
+ "applyable": true,
+ "complete": true,
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "expressions": {
+     "access_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "default_tags": [
+      {
+       "tags": {
+        "constant_value": {
+         "Environment": "lab",
+         "ManagedBy": "terraform",
+         "Project": "pathbreaker"
+        }
+       }
+      }
+     ],
+     "region": {
+      "constant_value": "us-east-1"
+     },
+     "secret_key": {
+      "constant_value": "placeholder-not-a-real-key"
+     },
+     "skip_credentials_validation": {
+      "constant_value": true
+     },
+     "skip_metadata_api_check": {
+      "constant_value": true
+     },
+     "skip_region_validation": {
+      "constant_value": true
+     },
+     "skip_requesting_account_id": {
+      "constant_value": true
+     }
+    },
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "name": "aws",
+    "version_constraint": "6.75.0"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.fn",
+     "expressions": {
+      "assume_role_policy": {},
+      "name": {
+       "constant_value": "dev05-report-role"
+      }
+     },
+     "mode": "managed",
+     "name": "fn",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_role_policy.fn",
+     "expressions": {
+      "name": {
+       "constant_value": "too-broad"
+      },
+      "policy": {},
+      "role": {
+       "references": [
+        "aws_iam_role.fn.id",
+        "aws_iam_role.fn"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "fn",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role_policy"
+    },
+    {
+     "address": "aws_lambda_function.report",
+     "expressions": {
+      "filename": {
+       "references": [
+        "path.module"
+       ]
+      },
+      "function_name": {
+       "constant_value": "dev05-report-fn"
+      },
+      "handler": {
+       "constant_value": "index.handler"
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.fn.arn",
+        "aws_iam_role.fn"
+       ]
+      },
+      "runtime": {
+       "constant_value": "python3.12"
+      }
+     },
+     "mode": "managed",
+     "name": "report",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_lambda_function"
+    },
+    {
+     "address": "aws_lambda_function_url.report",
+     "expressions": {
+      "authorization_type": {
+       "constant_value": "NONE"
+      },
+      "function_name": {
+       "references": [
+        "aws_lambda_function.report.function_name",
+        "aws_lambda_function.report"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "report",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_lambda_function_url"
+    },
+    {
+     "address": "aws_lambda_permission.public_url",
+     "expressions": {
+      "action": {
+       "constant_value": "lambda:InvokeFunctionUrl"
+      },
+      "function_name": {
+       "references": [
+        "aws_lambda_function.report.function_name",
+        "aws_lambda_function.report"
+       ]
+      },
+      "function_url_auth_type": {
+       "constant_value": "NONE"
+      },
+      "principal": {
+       "constant_value": "*"
+      },
+      "statement_id": {
+       "constant_value": "FunctionURLAllowPublicAccess"
+      }
+     },
+     "mode": "managed",
+     "name": "public_url",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_lambda_permission"
+    },
+    {
+     "address": "aws_secretsmanager_secret.db",
+     "expressions": {
+      "name": {
+       "constant_value": "dev05-db-credentials"
+      },
+      "tags": {
+       "constant_value": {
+        "DataClassification": "restricted"
+       }
+      }
+     },
+     "mode": "managed",
+     "name": "db",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_secretsmanager_secret"
+    }
+   ]
+  }
+ },
+ "errored": false,
+ "format_version": "1.2",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.fn",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "fn",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "dev05-report-role",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      }
+     }
+    },
+    {
+     "address": "aws_iam_role_policy.fn",
+     "identity": {
+      "account_id": null,
+      "name": null,
+      "role": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "fn",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_iam_role_policy",
+     "values": {
+      "name": "too-broad",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":\"secretsmanager:GetSecretValue\",\"Effect\":\"Allow\",\"Resource\":\"*\"}]}"
+     }
+    },
+    {
+     "address": "aws_lambda_function.report",
+     "identity": {
+      "account_id": null,
+      "function_name": null,
+      "region": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "report",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "accelerator_config": [],
+      "architectures": [],
+      "capacity_provider_config": [],
+      "dead_letter_config": [],
+      "durable_config": [],
+      "environment": [],
+      "ephemeral_storage": [],
+      "file_system_config": [],
+      "image_config": [],
+      "logging_config": [],
+      "snap_start": [],
+      "tags_all": {},
+      "tenancy_config": [],
+      "tracing_config": [],
+      "vpc_config": []
+     },
+     "type": "aws_lambda_function",
+     "values": {
+      "accelerator_config": [],
+      "capacity_provider_config": [],
+      "code_signing_config_arn": null,
+      "dead_letter_config": [],
+      "description": null,
+      "durable_config": [],
+      "environment": [],
+      "file_system_config": [],
+      "filename": "./noop_lambda.zip",
+      "function_name": "dev05-report-fn",
+      "handler": "index.handler",
+      "image_config": [],
+      "image_uri": null,
+      "kms_key_arn": null,
+      "layers": null,
+      "memory_size": 128,
+      "package_type": "Zip",
+      "publish": false,
+      "publish_to": null,
+      "region": "us-east-1",
+      "replace_security_groups_on_destroy": null,
+      "replacement_security_group_ids": null,
+      "reserved_concurrent_executions": -1,
+      "runtime": "python3.12",
+      "s3_bucket": null,
+      "s3_key": null,
+      "s3_object_version": null,
+      "skip_destroy": false,
+      "snap_start": [],
+      "source_kms_key_arn": null,
+      "tags": null,
+      "tags_all": {
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      },
+      "tenancy_config": [],
+      "timeout": 3,
+      "timeouts": null,
+      "use_resource_timeout_for_propagation": null,
+      "vpc_config": []
+     }
+    },
+    {
+     "address": "aws_lambda_function_url.report",
+     "mode": "managed",
+     "name": "report",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "cors": []
+     },
+     "type": "aws_lambda_function_url",
+     "values": {
+      "authorization_type": "NONE",
+      "cors": [],
+      "function_name": "dev05-report-fn",
+      "invoke_mode": "BUFFERED",
+      "qualifier": null,
+      "region": "us-east-1",
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_lambda_permission.public_url",
+     "identity": {
+      "account_id": null,
+      "function_name": null,
+      "qualifier": null,
+      "region": null,
+      "statement_id": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "public_url",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {},
+     "type": "aws_lambda_permission",
+     "values": {
+      "action": "lambda:InvokeFunctionUrl",
+      "event_source_token": null,
+      "function_name": "dev05-report-fn",
+      "function_url_auth_type": "NONE",
+      "invoked_via_function_url": null,
+      "principal": "*",
+      "principal_org_id": null,
+      "qualifier": null,
+      "region": "us-east-1",
+      "source_account": null,
+      "source_arn": null,
+      "statement_id": "FunctionURLAllowPublicAccess",
+      "timeouts": null
+     }
+    },
+    {
+     "address": "aws_secretsmanager_secret.db",
+     "identity": {
+      "arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "db",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "replica": [],
+      "tags": {},
+      "tags_all": {}
+     },
+     "type": "aws_secretsmanager_secret",
+     "values": {
+      "description": null,
+      "force_overwrite_replica_secret": false,
+      "kms_key_id": null,
+      "name": "dev05-db-credentials",
+      "recovery_window_in_days": 30,
+      "region": "us-east-1",
+      "replica": [],
+      "tags": {
+       "DataClassification": "restricted"
+      },
+      "tags_all": {
+       "DataClassification": "restricted",
+       "Environment": "lab",
+       "ManagedBy": "terraform",
+       "Project": "pathbreaker"
+      },
+      "type": null
+     }
+    }
+   ]
+  }
+ },
+ "relevant_attributes": [
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_role.fn"
+  },
+  {
+   "attribute": [
+    "id"
+   ],
+   "resource": "aws_iam_role.fn"
+  },
+  {
+   "attribute": [
+    "function_name"
+   ],
+   "resource": "aws_lambda_function.report"
+  }
+ ],
+ "resource_changes": [
+  {
+   "address": "aws_iam_role.fn",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "dev05-report-role",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     }
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "fn",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_role_policy.fn",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "too-broad",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":\"secretsmanager:GetSecretValue\",\"Effect\":\"Allow\",\"Resource\":\"*\"}]}"
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "role": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "fn",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role_policy"
+  },
+  {
+   "address": "aws_lambda_function.report",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "accelerator_config": [],
+     "capacity_provider_config": [],
+     "code_signing_config_arn": null,
+     "dead_letter_config": [],
+     "description": null,
+     "durable_config": [],
+     "environment": [],
+     "file_system_config": [],
+     "filename": "./noop_lambda.zip",
+     "function_name": "dev05-report-fn",
+     "handler": "index.handler",
+     "image_config": [],
+     "image_uri": null,
+     "kms_key_arn": null,
+     "layers": null,
+     "memory_size": 128,
+     "package_type": "Zip",
+     "publish": false,
+     "publish_to": null,
+     "region": "us-east-1",
+     "replace_security_groups_on_destroy": null,
+     "replacement_security_group_ids": null,
+     "reserved_concurrent_executions": -1,
+     "runtime": "python3.12",
+     "s3_bucket": null,
+     "s3_key": null,
+     "s3_object_version": null,
+     "skip_destroy": false,
+     "snap_start": [],
+     "source_kms_key_arn": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     },
+     "tenancy_config": [],
+     "timeout": 3,
+     "timeouts": null,
+     "use_resource_timeout_for_propagation": null,
+     "vpc_config": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "function_name": null,
+     "region": null
+    },
+    "after_sensitive": {
+     "accelerator_config": [],
+     "architectures": [],
+     "capacity_provider_config": [],
+     "dead_letter_config": [],
+     "durable_config": [],
+     "environment": [],
+     "ephemeral_storage": [],
+     "file_system_config": [],
+     "image_config": [],
+     "logging_config": [],
+     "snap_start": [],
+     "tags_all": {},
+     "tenancy_config": [],
+     "tracing_config": [],
+     "vpc_config": []
+    },
+    "after_unknown": {
+     "accelerator_config": [],
+     "architectures": true,
+     "arn": true,
+     "capacity_provider_config": [],
+     "code_sha256": true,
+     "dead_letter_config": [],
+     "durable_config": [],
+     "environment": [],
+     "ephemeral_storage": true,
+     "file_system_config": [],
+     "id": true,
+     "image_config": [],
+     "invoke_arn": true,
+     "last_modified": true,
+     "logging_config": true,
+     "qualified_arn": true,
+     "qualified_invoke_arn": true,
+     "response_streaming_invoke_arn": true,
+     "role": true,
+     "signing_job_arn": true,
+     "signing_profile_version_arn": true,
+     "snap_start": [],
+     "source_code_hash": true,
+     "source_code_size": true,
+     "tags_all": {},
+     "tenancy_config": [],
+     "tracing_config": true,
+     "version": true,
+     "vpc_config": []
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "report",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_lambda_function"
+  },
+  {
+   "address": "aws_lambda_function_url.report",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "authorization_type": "NONE",
+     "cors": [],
+     "function_name": "dev05-report-fn",
+     "invoke_mode": "BUFFERED",
+     "qualifier": null,
+     "region": "us-east-1",
+     "timeouts": null
+    },
+    "after_sensitive": {
+     "cors": []
+    },
+    "after_unknown": {
+     "cors": [],
+     "function_arn": true,
+     "function_url": true,
+     "id": true,
+     "url_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "report",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_lambda_function_url"
+  },
+  {
+   "address": "aws_lambda_permission.public_url",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "action": "lambda:InvokeFunctionUrl",
+     "event_source_token": null,
+     "function_name": "dev05-report-fn",
+     "function_url_auth_type": "NONE",
+     "invoked_via_function_url": null,
+     "principal": "*",
+     "principal_org_id": null,
+     "qualifier": null,
+     "region": "us-east-1",
+     "source_account": null,
+     "source_arn": null,
+     "statement_id": "FunctionURLAllowPublicAccess",
+     "timeouts": null
+    },
+    "after_identity": {
+     "account_id": null,
+     "function_name": null,
+     "qualifier": null,
+     "region": null,
+     "statement_id": null
+    },
+    "after_sensitive": {},
+    "after_unknown": {
+     "id": true,
+     "statement_id_prefix": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "public_url",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_lambda_permission"
+  },
+  {
+   "address": "aws_secretsmanager_secret.db",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": null,
+     "force_overwrite_replica_secret": false,
+     "kms_key_id": null,
+     "name": "dev05-db-credentials",
+     "recovery_window_in_days": 30,
+     "region": "us-east-1",
+     "replica": [],
+     "tags": {
+      "DataClassification": "restricted"
+     },
+     "tags_all": {
+      "DataClassification": "restricted",
+      "Environment": "lab",
+      "ManagedBy": "terraform",
+      "Project": "pathbreaker"
+     },
+     "type": null
+    },
+    "after_identity": {
+     "arn": null
+    },
+    "after_sensitive": {
+     "replica": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "name_prefix": true,
+     "policy": true,
+     "replica": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "db",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_secretsmanager_secret"
+  }
+ ],
+ "terraform_version": "1.17.3"
+}
