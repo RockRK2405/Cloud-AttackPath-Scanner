@@ -114,3 +114,40 @@ def test_state_json_is_accepted() -> None:
     }
     mode, res = load_resources(doc)
     assert mode == "terraform-state" and res[0].values["name"] == "u"
+
+
+def _without_instance_sgs(doc: dict) -> dict:  # type: ignore[type-arg]
+    """dev01's plan with the instance's security groups removed (as moto's state reports it)."""
+    import copy
+
+    d = copy.deepcopy(doc)
+    for r in d["planned_values"]["root_module"]["resources"]:
+        if r["type"] == "aws_instance":
+            r["values"]["vpc_security_group_ids"] = []
+            r["values"]["security_groups"] = []
+    for rc in d.get("resource_changes", []):
+        if rc["type"] == "aws_instance":
+            rc["change"]["after"]["vpc_security_group_ids"] = []
+            rc["change"]["after_unknown"].pop("vpc_security_group_ids", None)
+    for r in d["configuration"]["root_module"]["resources"]:
+        if r["type"] == "aws_instance":
+            r["expressions"].pop("vpc_security_group_ids", None)
+    return d
+
+
+def test_instance_without_listed_security_groups_is_not_assessed() -> None:
+    from pathbreaker.core.analysis import analyse
+
+    doc = load_tf_json(str(ROOT / "dev/dev01-public-ec2-to-s3/plan.json"))
+    i = inventory_from_tf_json(_without_instance_sgs(doc))
+    web = i.instances[0]
+    assert web.security_group_ids == [] and web.security_groups_unknown
+    assert any(g.service == "ec2" and "security group" in g.reason for g in i.gaps)
+    paths = analyse(i).paths
+    assert paths and all(p.confidence == "possible" for p in paths)  # never silently "safe"
+
+
+def test_instance_with_security_groups_has_no_sg_gap() -> None:
+    i = inv("dev/dev01-public-ec2-to-s3")
+    assert not i.instances[0].security_groups_unknown
+    assert not any(g.service == "ec2" for g in i.gaps)

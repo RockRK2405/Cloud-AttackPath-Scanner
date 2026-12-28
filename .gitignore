@@ -28,6 +28,8 @@ terraform.tfvars
 out/
 scan-output/
 lab-scan/
+fix-out/
+fix-output/
 *.real.json
 
 # Credentials

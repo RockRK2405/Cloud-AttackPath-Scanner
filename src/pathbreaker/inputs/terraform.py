@@ -642,6 +642,13 @@ class _Normaliser:
             if not sgids:
                 names = r.known("security_groups") or []
                 sgids = [g.id for g in inv.security_groups if g.name in names]
+            if not sgids and not sg_unknown:
+                # An instance always has at least one security group (the VPC default if none is
+                # configured). Which one, and its rules, is not in this input: not assessed.
+                sg_unknown = True
+                self.gaps.append(
+                    Gap(service="ec2", resource=r.address, reason="no security group listed; the VPC default applies")
+                )
             pub: bool | None
             if r.address in eip_targets or r.values.get("id") in eip_targets or r.known("public_ip"):
                 pub = True

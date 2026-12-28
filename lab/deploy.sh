@@ -77,6 +77,8 @@ case "$ACTION" in
     if [ "$ACTION" = "apply" ]; then
       budget_exists "$account" || die "budget 'pathbreaker-lab' not found: apply lab/bootstrap first"
       confirm "Apply the plan above to account $account?"
+      # guard again right before the change, in case the credentials changed while you read the plan
+      guard
       "$TF" -chdir="$ENV_DIR" apply -input=false -no-color lab.tfplan
     fi
     rm -f "$ENV_DIR/lab.tfplan"
@@ -84,9 +86,12 @@ case "$ACTION" in
   destroy)
     guard
     init
-    "$TF" -chdir="$ENV_DIR" plan -destroy -input=false -no-color -var "region=$REGION" -var "suffix=$LAB_SUFFIX"
+    "$TF" -chdir="$ENV_DIR" plan -destroy -input=false -no-color -var "region=$REGION" -var "suffix=$LAB_SUFFIX" \
+      -out=lab-destroy.tfplan
     confirm "Destroy everything listed above?"
-    "$TF" -chdir="$ENV_DIR" destroy -input=false -no-color -auto-approve -var "region=$REGION" -var "suffix=$LAB_SUFFIX"
+    # apply exactly the destroy plan that was shown, nothing computed afterwards
+    "$TF" -chdir="$ENV_DIR" apply -input=false -no-color lab-destroy.tfplan
+    rm -f "$ENV_DIR/lab-destroy.tfplan"
     ;;
   verify-empty)
     guard

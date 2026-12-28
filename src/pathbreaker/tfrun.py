@@ -171,30 +171,60 @@ def sim_apply(src: Path, endpoint: str, workdir: Path) -> dict[str, Any]:
     wd = prepare_workdir(src, "sim", endpoint=endpoint, workdir=workdir)
     init(wd)
     run(["apply", "-auto-approve", "-input=false", "-no-color", "-lock=false"], wd)
+    _sim_dedupe_lambda_statements(endpoint)
     if _sim_bucket_tags(wd, endpoint):
         run(["apply", "-refresh-only", "-auto-approve", "-input=false", "-no-color", "-lock=false"], wd)
     return dict(json.loads(run(["show", "-json"], wd).stdout))
 
 
-def _sim_bucket_tags(wd: Path, endpoint: str) -> int:
-    """Work around a simulator gap (DECISIONS D-014).
-
-    AWS provider 6.x sends bucket tags inside CreateBucket; moto 5.2.7 ignores them, so the
-    buckets come up untagged. Re-apply each bucket's tags, taken from Terraform's own planned
-    values, with PutBucketTagging. Simulator only: the endpoint must be loopback.
-    """
+def _sim_client(service: str, endpoint: str) -> Any:
     import boto3
 
     require_local_endpoint(endpoint)
-    run(["plan", "-input=false", "-no-color", "-lock=false", "-out=pb-tags.plan.bin"], wd)
-    doc = json.loads(run(["show", "-json", "pb-tags.plan.bin"], wd).stdout)
-    s3 = boto3.client(
-        "s3",
+    return boto3.client(  # type: ignore[call-overload]  # service is a runtime string
+        service,
         endpoint_url=endpoint,
         region_name="us-east-1",
         aws_access_key_id="placeholder",
         aws_secret_access_key="placeholder",  # noqa: S106 - simulator only, not a credential
     )
+
+
+def _sim_dedupe_lambda_statements(endpoint: str) -> int:
+    """Work around a simulator gap (DECISIONS D-015).
+
+    AWS rejects a second Lambda permission with the same statement id; moto stores it twice.
+    Provider 6.x adds `FunctionURLAllowPublicAccess` itself for a NONE-auth function URL, so an
+    explicit `aws_lambda_permission` with that id ends up duplicated, and destroy then waits
+    forever for the copy that is left. Remove the extra copies, as AWS would never have stored
+    them. Simulator only: the endpoint must be loopback.
+    """
+    lam = _sim_client("lambda", endpoint)
+    removed = 0
+    for fn in lam.list_functions().get("Functions", []):
+        try:
+            stmts = json.loads(lam.get_policy(FunctionName=fn["FunctionName"])["Policy"]).get("Statement", [])
+        except lam.exceptions.ResourceNotFoundException:
+            continue
+        sids = [st.get("Sid") for st in stmts]
+        for sid in {x for x in sids if x and sids.count(x) > 1}:
+            for _ in range(sids.count(sid) - 1):
+                lam.remove_permission(FunctionName=fn["FunctionName"], StatementId=sid)
+                removed += 1
+    return removed
+
+
+def _sim_bucket_tags(wd: Path, endpoint: str) -> int:
+    """Work around a simulator gap (DECISIONS D-015).
+
+    AWS provider 6.x sends bucket tags inside CreateBucket; moto 5.2.7 ignores them, so the
+    buckets come up untagged. Re-apply each bucket's tags, taken from Terraform's own planned
+    values, with PutBucketTagging. Simulator only: the endpoint must be loopback.
+    """
+    require_local_endpoint(endpoint)
+    run(["plan", "-input=false", "-no-color", "-lock=false", "-out=pb-tags.plan.bin"], wd)
+    doc = json.loads(run(["show", "-json", "pb-tags.plan.bin"], wd).stdout)
+    s3 = _sim_client("s3", endpoint)
     n = 0
     for r in (doc.get("planned_values", {}).get("root_module", {}) or {}).get("resources", []):
         tags = r.get("values", {}).get("tags_all") or {}

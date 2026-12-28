@@ -35,6 +35,11 @@ jobs:
             const marker = '<!-- pathbreaker-pr-check -->';
             if (!body.startsWith(marker)) throw new Error('unexpected artifact content');
             const {owner, repo} = context.repo;
+            // The artifact comes from a run of PR code, so its PR number is untrusted: accept it only
+            // if that PR's head commit is the commit the triggering run was for.
+            const run = context.payload.workflow_run;
+            const {data: prData} = await github.rest.pulls.get({owner, repo, pull_number: pr});
+            if (prData.head.sha !== run.head_sha) throw new Error('PR number does not match the run');
             const comments = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr});
             const mine = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
             if (mine) await github.rest.issues.updateComment({owner, repo, comment_id: mine.id, body});

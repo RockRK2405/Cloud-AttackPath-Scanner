@@ -29,6 +29,8 @@ SIM_ENV = {
     "AWS_REGION": "us-east-1",
     "AWS_DEFAULT_REGION": "us-east-1",
     "PATHBREAKER_ALLOWED_ACCOUNTS": SIM_ACCOUNT_ID,
+    # moto only knows AWS-managed policies (AdministratorAccess, ...) when asked to load them.
+    "MOTO_IAM_LOAD_MANAGED_POLICIES": "true",
 }
 
 

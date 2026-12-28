@@ -142,6 +142,10 @@ def choose_keys(analysis: dict[str, Any], path_id: str | None, k: int) -> tuple[
     plan = next((x for x in analysis["fix_plans"] if x["k"] == k), None)
     if plan is None:
         plan = analysis["fix_plans"][-1] if analysis["fix_plans"] else {"keys": [], "broken_paths": []}
+    if not plan["keys"] and analysis["paths"]:
+        # Fix plans target high-risk paths; with none, fix the highest-scoring path instead.
+        top = max(analysis["paths"], key=lambda p: p["score"]["score"])
+        return choose_keys(analysis, top["id"], k)
     return list(plan["keys"]), list(plan["broken_paths"])
 
 

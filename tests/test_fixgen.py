@@ -55,6 +55,20 @@ def test_hostile_title_cannot_inject_hcl() -> None:
     assert body.count("\n") == 4 and body.splitlines()[0].startswith("# PathBreaker fix: x resource")
 
 
+def test_without_high_risk_paths_the_top_path_is_targeted() -> None:
+    a = _analysis("dev/dev03-assume-chain")  # one medium-risk chain, no high-risk path
+    assert a["summary"]["high"] == 0
+    keys, targeted = choose_keys(a, None, 1)
+    assert targeted == [a["paths"][0]["id"]]
+    assert keys and keys[0] in a["paths"][0]["fix_keys"]
+
+
+def test_no_paths_means_no_fix() -> None:
+    a = _analysis("dev/safe04-trust-mismatch")
+    assert a["paths"] == []
+    assert choose_keys(a, None, 1) == ([], [])
+
+
 def test_bad_terraform_address_is_rejected() -> None:
     fix = {"key": "k", "title": "t", "template": "ec2_no_public_ip", "params": {"instance_tf": 'aws_instance.x" {}'}}
     with pytest.raises(ValueError):

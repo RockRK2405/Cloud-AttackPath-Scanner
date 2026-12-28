@@ -55,6 +55,10 @@ def _tags(items: list[dict[str, str]] | None) -> dict[str, str]:
     return {t["Key"]: t["Value"] for t in items or [] if "Key" in t}
 
 
+def _name_from_arn(arn: str) -> str:
+    return arn.rsplit("/", 1)[-1]
+
+
 class Collector:
     def __init__(self, guard: AccountGuard) -> None:
         self.guard = guard
@@ -121,7 +125,9 @@ class Collector:
         for p in details["Policies"]:
             default = next((v for v in p.get("PolicyVersionList", []) if v.get("IsDefaultVersion")), None)
             managed[p["Arn"]] = ManagedPolicy(
-                arn=p["Arn"], name=p["PolicyName"], document=try_parse_policy(default["Document"]) if default else None
+                arn=p["Arn"],
+                name=p.get("PolicyName") or _name_from_arn(p["Arn"]),  # optional in the API schema
+                document=try_parse_policy(default["Document"]) if default else None,
             )
         inv.managed_policies = list(managed.values())
 
@@ -132,7 +138,7 @@ class Collector:
                 mp = managed.get(arn)
                 out.append(
                     AttachedPolicy(
-                        name=a["PolicyName"],
+                        name=a.get("PolicyName") or _name_from_arn(arn),
                         arn=arn,
                         kind="aws_managed" if ":aws:policy/" in arn else "managed",
                         document=mp.document if mp else None,

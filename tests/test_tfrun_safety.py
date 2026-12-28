@@ -20,8 +20,9 @@ def _have_terraform() -> bool:
         return False
 
 
-@pytest.mark.parametrize("endpoint", ["https://iam.amazonaws.com", "http://10.0.0.5:5000", "http://evil.example",
-                                      None, ""])
+@pytest.mark.parametrize(
+    "endpoint", ["https://iam.amazonaws.com", "http://10.0.0.5:5000", "http://evil.example", None, ""]
+)
 def test_sim_refuses_non_loopback_endpoints(endpoint: str | None) -> None:
     with pytest.raises(ValueError):
         tfrun.require_local_endpoint(endpoint)
@@ -61,3 +62,11 @@ def test_untrusted_providers_cannot_be_installed(tmp_path: Path) -> None:
     with pytest.raises(tfrun.TerraformError, match="hashicorp/external"):
         tfrun.plan_json(src)
     assert not marker.exists()
+
+
+@pytest.mark.parametrize("endpoint", ["https://lambda.us-east-1.amazonaws.com", "http://10.0.0.5:5000"])
+def test_simulator_write_helpers_refuse_non_loopback(endpoint: str) -> None:
+    with pytest.raises(ValueError):
+        tfrun._sim_client("lambda", endpoint)
+    with pytest.raises(ValueError):
+        tfrun._sim_dedupe_lambda_statements(endpoint)

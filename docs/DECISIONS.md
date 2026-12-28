@@ -78,3 +78,54 @@ secrets default to `confidential`, buckets to `internal`. **Alternative:** conte
 ### D-013 Python 3.12 via a pinned venv, `uv`
 **Chose:** `uv` to create the venv and install exact pins. **Alternative:** Poetry.
 **Why:** already available, fast, and the pins live in `pyproject.toml`.
+
+### D-014 Simulated cloud: moto server + real Terraform
+**Chose:** run moto 5.2.7 as a local HTTP server, `terraform apply` the scenario into it with the
+real AWS provider (endpoints block pointed at `127.0.0.1`), then scan it with the same boto3
+collectors used for real AWS. **Alternative:** LocalStack; or only test against plan JSON.
+**Why:** no AWS account or free tier needed; exercises the real provider, real state and the real
+read-only collectors; moto is a pinned Python dependency (LocalStack needs Docker).
+**Limits:** moto does not enforce IAM (so the simulator cannot prove an attacker *could* act),
+and some APIs differ (below). `tfrun.require_local_endpoint` refuses any non-loopback endpoint.
+
+### D-015 Simulator workarounds (moto behaviour, not scanner logic)
+* Provider 6.x sends bucket tags inside `CreateBucket`, which moto drops. `tfrun._sim_bucket_tags`
+  re-applies `tags_all` from state with `PutBucketTagging` (loopback only), then refreshes state.
+* s3control calls use an `<account>.` host prefix that does not resolve on `127.0.0.1`.
+  `AccountGuard` strips it with a `before-send` hook **only** when an endpoint URL is configured.
+* moto records instance security groups on ENIs; the collector reads SGs and public IPs from the
+  instance *and* all its ENIs (also correct for real multi-ENI instances).
+* AWS rejects a duplicate Lambda permission statement id; moto stores it. Provider 6.x adds
+  `FunctionURLAllowPublicAccess` itself for a NONE-auth URL, so dev05's explicit permission is
+  stored twice and destroy hangs. `tfrun._sim_dedupe_lambda_statements` removes the extra copy.
+* moto knows AWS-managed policies (`AdministratorAccess`, ...) only with
+  `MOTO_IAM_LOAD_MANAGED_POLICIES=true`, which the simulator environment sets.
+
+### D-016 "Read denied" is not "nothing there"
+**Chose:** `Collector.safe()` takes separate `default` (error) and `missing` (NoSuch*) values. A
+denied `GetBucketPolicy` marks the policy unknown → paths through it are `possible` and a gap is
+reported. **Found by:** a test; the first version returned "" on every error, i.e. counted a denied
+read as "no policy" (= safe), breaking the CLAUDE.md rule.
+
+### D-017 Secret ARNs in deny fixes use the `-??????` suffix pattern
+Secrets Manager appends 6 random characters to secret ARNs, unknown at plan time. Deny fixes use
+`arn:...:secret:<name>-??????` so they still match after apply (the predicted `-PbPlan` ARN would
+not). Covered by a test.
+
+### D-018 PR check: no secrets, no network, split comment workflow
+**Chose:** `pull_request` (never `pull_request_target`) runs the scan with read-only token and no
+secrets; Terraform runs with a CLI config that allows only the AWS provider from a local mirror
+(`direct { exclude = ["*/*/*"] }`), so a PR cannot pull `hashicorp/external` and run code during
+plan. A separate `workflow_run` workflow (base-branch code only) posts the comment from the
+uploaded artifact after validating the PR number and the comment marker.
+**Alternative:** one workflow with `pull_request_target`. **Why:** that runs with a write token on
+untrusted code: the classic "pwn request". Trade-off: two workflows, comment appears a bit later.
+
+### D-019 Fix proofs fall back to the top path
+When no path is high-risk (e.g. `possible` chains scoring < 50), the fix plan is empty; `fix` then
+targets the highest-scoring path instead of proposing nothing. Found during evaluation (4 scenarios
+had no proof candidate).
+
+### D-020 Evaluation: held-out first run is frozen
+`eval/run_eval.py` writes `results/heldout_first_run.json` once and never overwrites it, so later
+changes cannot quietly erase the first held-out result. Ground truth is never edited to match.

@@ -118,6 +118,46 @@ def test_collectors_build_the_path(aws: None) -> None:
     assert [p.nodes for p in paths] == [["internet", "ec2:web", "role:web-role", "s3:pb-data", "data:s3:pb-data"]]
 
 
+def test_managed_policy_without_policy_name_field(monkeypatch: pytest.MonkeyPatch) -> None:
+    """PolicyName is optional in GetAccountAuthorizationDetails (moto omits it); use the ARN."""
+    for k, v in {
+        "AWS_ACCESS_KEY_ID": "testing",
+        "AWS_SECRET_ACCESS_KEY": "testing",
+        "AWS_REGION": "us-east-1",
+        "PATHBREAKER_ALLOWED_ACCOUNTS": ACCT,
+        "MOTO_IAM_LOAD_MANAGED_POLICIES": "true",
+    }.items():
+        monkeypatch.setenv(k, v)
+    with mock_aws():
+        iam = boto3.client("iam")
+        doc = {
+            "Version": "2012-10-17",
+            "Statement": [{"Effect": "Allow", "Action": "iam:CreatePolicyVersion", "Resource": "*"}],
+        }
+        arn = iam.create_policy(PolicyName="edit-policies", PolicyDocument=json.dumps(doc))["Policy"]["Arn"]
+        iam.create_user(UserName="dev")
+        iam.attach_user_policy(UserName="dev", PolicyArn=arn)
+        iam.create_role(
+            RoleName="ops",
+            AssumeRolePolicyDocument=json.dumps(
+                {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                        {"Effect": "Allow", "Principal": {"Service": "ec2.amazonaws.com"}, "Action": "sts:AssumeRole"}
+                    ],
+                }
+            ),
+        )
+        iam.attach_role_policy(RoleName="ops", PolicyArn="arn:aws:iam::aws:policy/AdministratorAccess")
+        inv, _ = collect(AccountGuard())
+    assert inv.gaps == []
+    assert [p.name for p in inv.managed_policies] == ["edit-policies"]
+    user = next(u for u in inv.users if u.name == "dev")
+    assert user.policies[0].name == "edit-policies" and user.policies[0].document is not None
+    role = next(r for r in inv.roles if r.name == "ops")
+    assert role.policies[0].name == "AdministratorAccess" and role.policies[0].kind == "aws_managed"
+
+
 def test_collectors_paginate(aws: None) -> None:
     iam = boto3.client("iam")
     for i in range(130):  # IAM pages at 100 by default

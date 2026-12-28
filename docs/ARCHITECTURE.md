@@ -53,12 +53,14 @@ treated as **unknown**, never as safe.
 ### Simulated cloud
 
 The user has no AWS account for this project, so the "live" path is exercised against
-[moto](https://github.com/getmoto/moto), which emulates the AWS APIs in-process. `pathbreaker
-sim` deploys a scenario's Terraform plan into moto with boto3 (`sim/deployer.py`), runs the
-**same boto3 collectors** used for a real account, then destroys everything and checks that
-nothing is left. The collectors have no simulator-specific code: pointing them at a real account
-only changes the session. Simulation fidelity limits are listed in
-[LIMITATIONS](#limitations-of-v1).
+[moto](https://github.com/getmoto/moto) running as a local HTTP server on `127.0.0.1`.
+`pathbreaker sim run` runs the **real** `terraform apply` with the real AWS provider (its
+endpoints pointed at the loopback server; `tfrun.require_local_endpoint` refuses anything else),
+scans with the **same boto3 collectors** used for a real account, runs `terraform destroy`, and
+lists what is left (read-only). The collectors have no simulator branch; the only
+simulator-specific code is in `AccountGuard` (an s3control host-prefix rewrite, active only with a
+custom endpoint) and `tfrun._sim_bucket_tags` (D-015). Fidelity limits: moto does not enforce IAM
+and implements some APIs partially; see [Limitations](#limitations-of-v1).
 
 ## Graph
 
@@ -138,7 +140,9 @@ is the **maximum coverage problem** (NP-hard).
 1. Check out base and head; run `terraform plan` on each with **placeholder credentials and all
    AWS calls skipped** (`skip_credentials_validation`, `skip_requesting_account_id`,
    `skip_metadata_api_check`, `-refresh=false`). No AWS credentials exist in the job, so forked
-   PRs cannot leak any.
+   PRs cannot leak any. Terraform's CLI config allows only `hashicorp/aws` from a local,
+   SHA256-verified mirror, so a PR cannot add a provider such as `hashicorp/external` that would
+   run code during plan (D-018).
 2. `pathbreaker diff base.json head.json` compares path signatures (node sequence).
 3. The job fails only if a **new high-risk** path appears. A separate `workflow_run` job with a
    write token posts the comment; it never checks out or runs PR code.
