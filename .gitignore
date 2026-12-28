@@ -27,6 +27,7 @@ terraform.tfvars
 # Scan output from real accounts (synthetic outputs go in results/ or docs/sample/)
 out/
 scan-output/
+lab-scan/
 *.real.json
 
 # Credentials

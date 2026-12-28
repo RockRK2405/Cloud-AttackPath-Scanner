@@ -13,27 +13,31 @@ Prices are **us-east-1 on-demand list prices as remembered at the time of writin
 be checked from this environment** (the AWS pricing site is not reachable). Check
 <https://aws.amazon.com/pricing/> or run `infracost` on the plan before you approve a deployment.
 
+What `lab/env/` actually creates (`lab/deploy.sh plan` prints this estimate before asking):
+
 | Resource | Lab size | Approximate cost |
 |---|---|---|
-| EC2 `t3.nano` (or `t4g.nano`) | 1–2 instances, a few hours | ~$0.005/hour each |
-| Public IPv4 address | 1–2, a few hours | ~$0.005/hour each (AWS charges for every public IPv4) |
-| EBS gp3 root volume, 8 GiB | per instance | ~$0.08/GiB-month → cents for a few hours |
-| S3 buckets with a few fake objects | 2–4 | < $0.01 |
-| Secrets Manager secret | 1–2 | ~$0.40/secret-month, prorated |
-| Lambda (never invoked) | 1–2 | $0 |
-| IAM users, roles, policies, VPC, subnets, IGW, route tables, NACLs, SGs | | $0 |
-| AWS Budgets alert | 1 | free for the first two budgets |
+| EC2 `t4g.nano` (IMDSv2, nothing listening) | 1, a few hours | ~$0.0042/hour |
+| Public IPv4 address | 1 | ~$0.005/hour (AWS charges for every public IPv4) |
+| EBS gp3 root volume, 8 GiB | 1 | ~$0.08/GiB-month → cents for a few hours |
+| S3 bucket with one fake CSV | 1 | < $0.01 |
+| IAM users, roles, policies, VPC, subnet, IGW, route table, SG | | $0 |
+| AWS Budgets alert (`lab/bootstrap/`) | 1 | free for the first two budgets |
 
-**Expected: under $0.10 for a 2-hour lab session**, provided the lab is destroyed afterwards.
-A forgotten lab costs roughly $10–15 a month, mostly public IPv4 + EC2 + secrets.
+No Secrets Manager secret and no Lambda are deployed in the real lab (they are covered by the
+simulator scenarios instead), so there is no per-secret charge.
+
+**Expected: about $0.02 for a 2-hour session**, provided the lab is destroyed afterwards.
+A forgotten lab costs roughly $7 a month (EC2 + public IPv4 + EBS); the budget alert emails at 50%
+of $5.
 
 Not used without your explicit approval: NAT gateways (~$0.045/hour + data), load balancers,
 RDS / managed databases, KMS customer keys, VPC endpoints.
 
 ## Guard rails
 
-1. `lab/bootstrap/` creates an AWS Budgets alert (default $5 with emails at 50% and 100% of
-   actual, 100% of forecast) **before** the lab can be deployed. `make lab-deploy` refuses to run
+1. `lab/bootstrap/` creates an AWS Budgets alert (default $5; emails at 50% of actual and 100% of
+   forecast spend) **before** the lab can be deployed. `make lab-deploy` refuses to run
    if the bootstrap has not been applied.
 2. Every resource is tagged `Project=pathbreaker`, `Owner`, `Environment=lab`, `TTL`.
 3. Only one region (`us-east-1` by default, variable `region`).
